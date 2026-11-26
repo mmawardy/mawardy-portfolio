@@ -114,6 +114,13 @@ window.SITE = {
   // `poster` is the still shown in the thumbnail until the video plays.
   videoGroups: [
     {
+      title: { ar: "dahabe للمجوهرات", en: "dahabe · Saeed Jewelry" },
+      desc: { ar: "فيلم سينمائي بالذكاء الاصطناعي لأسورة دهب عيار 21: موديل لابسة القطعة والكاميرا بتلف حواليها وتبيّن تفاصيل الضفيرة بالتلات ألوان.", en: "An AI cinematic film for a 21K gold bracelet: a model wearing the piece while the camera orbits to show every strand of the tri-colour braid." },
+      items: [
+        { title: { ar: "أسورة الضفيرة — فيلم سينمائي", en: "The Braided Bracelet — Cinematic Film" }, topic: "JEWELRY", video: `${VIDEO_BASE}dahabe-cinematic-bracelet.mp4`, poster: "assets/posters/dahabe-cinematic-bracelet.jpg" },
+      ],
+    },
+    {
       title: { ar: "عوادة سنتر", en: "Awada Center" },
       desc: { ar: "٣ ريلز لحملة بلاك نوفمبر لمعرض عوادة سنتر للأجهزة الكهربائية: مونتاج من غير سكتات، موشن جرافيكس بألوان البراند، وأنيميشن للمنتجات والأسعار.", en: "Three Black November reels for Awada Center electrical appliances: tight cuts, brand-colored motion graphics and animated products and prices." },
       items: [
