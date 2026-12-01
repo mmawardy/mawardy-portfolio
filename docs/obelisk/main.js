@@ -65,8 +65,8 @@
     t.textContent = msg; t.classList.add("is-on");
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("is-on"), 2800);
   }
-  // uniform card: blurred copy fills the frame, the full image sits on top uncropped
-  const fig = (w) => `<img class="bg" src="${w.img}" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="${w.img}" alt="${L({ ar: w.t, en: w.te })}" width="${w.w}" height="${w.h}" loading="lazy" decoding="async">`;
+  // every project has a branded 4:5 thumbnail (assets/thumbs/{ar,en}); the lightbox opens the original
+  const fig = (w) => `<img class="thumb" src="assets/thumbs/${EN ? "en" : "ar"}/${w.thumb}" alt="${L({ ar: w.t, en: w.te })} — ${L({ ar: w.s, en: w.se })}" width="864" height="1080" loading="lazy" decoding="async">`;
   const title = (w) => (EN ? w.te : w.t);
   const sub = (w) => (EN ? w.se : w.s);
 
@@ -88,10 +88,8 @@
   if (htrack) {
     htrack.innerHTML = featured.map((w, i) => `
       <article class="hcard" data-view data-idx="${i}" data-src="featured">
-        <span class="tag">${T.catName[w.cat]}</span>
         ${w.video ? playIcon : ""}
         ${fig(w)}
-        <div class="hcard-info"><b>${title(w)}</b><span>${sub(w)}</span></div>
       </article>`).join("") + `
       <div class="hscroll-end"><h3 class="h-m">${T.endTitle}</h3><a class="btn magnetic" href="#wall">${T.endBtn} ${arrow}</a></div>`;
   }
@@ -108,7 +106,6 @@
       <article class="wcard" data-view data-idx="${i}" data-src="wall">
         ${w.video ? playIcon : ""}
         ${fig(w)}
-        <div class="cap"><small>${T.catName[w.cat]} · ${sub(w)}</small>${title(w)}</div>
       </article>`).join("");
     const more = $("#wallMore");
     if (more) { more.style.display = wallShown < wallList.length ? "" : "none"; $("span", more).textContent = `${T.more} (${num(wallList.length - wallShown)})`; }
@@ -660,7 +657,7 @@
     mm.add("(min-width: 761px)", () => {
       const dist = () => Math.max(0, htrack.scrollWidth - innerWidth) * (RTL ? 1 : -1);
       const tween = gsap.to(htrack, { x: dist, ease: "none", scrollTrigger: { trigger: hpin, start: "center center", end: () => "+=" + Math.abs(dist()), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
-      $$(".hcard img.fg", htrack).forEach((img) => gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: img.parentElement, containerAnimation: tween, start: RTL ? "right left" : "left right", end: RTL ? "left right" : "right left", scrub: true } }));
+      $$(".hcard img.thumb", htrack).forEach((img) => gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: img.parentElement, containerAnimation: tween, start: RTL ? "right left" : "left right", end: RTL ? "left right" : "right left", scrub: true } }));
       return () => gsap.set(htrack, { x: 0 });
     });
     mm.add("(max-width: 760px)", () => { hpin.style.overflowX = "auto"; return () => (hpin.style.overflowX = ""); });
