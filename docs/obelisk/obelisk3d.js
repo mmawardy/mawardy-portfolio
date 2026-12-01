@@ -145,7 +145,8 @@
     camera.aspect = w / h; camera.updateProjectionMatrix();
     const mobile = w < 960;
     // centre the obelisk in the left half of the hero
-    root.position.x = mobile ? 0 : -Math.min(3.4, 1.5 * camera.aspect);
+    const side = document.documentElement.dir === "rtl" ? -1 : 1; // obelisk sits opposite the headline
+    root.position.x = mobile ? 0 : side * Math.min(3.4, 1.5 * camera.aspect);
     root.scale.setScalar(mobile ? .7 : .74);
     root.userData.baseY = mobile ? -.1 : -.35;
   }

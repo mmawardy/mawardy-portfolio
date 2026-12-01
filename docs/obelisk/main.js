@@ -1,67 +1,149 @@
 // ============================================================
-//  OBELISK — animation + logic
+//  OBELISK — animation + logic (Arabic & English)
 // ============================================================
 (() => {
   const D = window.OB;
+  const WORKS = window.OB_WORKS || [];
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const hasGSAP = !!window.gsap;
-  const fmt = (n) => Math.round(n).toLocaleString("ar-EG");
-  const egp = (n) => `${fmt(n)} جنيه`;
+  const EN = document.documentElement.lang === "en";
+  const RTL = !EN;
+  const L = (v) => (v && typeof v === "object" && ("ar" in v || "en" in v) ? (EN ? v.en : v.ar) : v);
+  const num = (n) => Math.round(n).toLocaleString(EN ? "en-US" : "ar-EG");
+  const egp = (n) => (EN ? `EGP ${num(n)}` : `${num(n)} جنيه`);
+  const pct = (p) => (EN ? `${p}%` : `${num(p)}٪`);
   const ss = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   const arrow = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   const playIcon = '<span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>';
-  const wa = (text, num = D.whatsapp) => `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+  const wa = (text, n = D.whatsapp) => `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
+  const page = (ar, en) => (EN ? en : ar);
+  // Arabic counted noun: قطعة واحدة / قطعتين / ٣–١٠ قطع / ١١+ قطعة
+  const qt = (n) => (n === 1 ? "قطعة واحدة" : n === 2 ? "قطعتين" : n >= 3 && n <= 10 ? `${num(n)} قطع` : `${num(n)} قطعة`);
+
+  const T = EN ? {
+    from: "from ", piece: (n) => `${num(n)} ${n === 1 ? "piece" : "pieces"}`, perPiece: (a, b) => `That's EGP ${num(a)} a piece instead of ${num(b)}`,
+    perVideo: (a, b) => `That's EGP ${num(a)} per video + thumbnail instead of ${num(b)}`, hot: "Most popular", choose: (n) => `Choose ${n}`,
+    pkgMsg: (n, t, p, l) => `Hi Obelisk 👋\nI'd like the ${n} package (${t}) for ${p}.\n${l}`, add: "Add to my package +",
+    singleTitle: "Services & prices", singleSub: "Every service priced on its own, from identity to content. Tap “Add” to build your package.",
+    empty: "Nothing picked yet. Start with the + next to any service.", lessAria: "Less", moreAria: "More", addAria: (n) => `Add ${n}`, countAria: (n) => `Number of ${n}`,
+    added: (n) => `“${n}” added to your package`, pickFirst: "Pick at least one service first", nothing: "You haven't picked anything yet",
+    copied: "Order copied ✓", copyFail: "Couldn't copy. Try WhatsApp instead.",
+    meterStart: (m, p) => `Pick ${m} pieces to unlock ${p} off`, meterNext: (n, p) => `Add ${n} more to unlock ${p} off`,
+    meterHalf: (n) => `${n} more and the price drops by half`, meterDone: "Price cut in half on your package ✓",
+    unlocked: (p) => `Unlocked: ${p} off`, halfToast: "The price just dropped by half!", excluded: "Website and app aren't counted toward discounts.",
+    disc: (p) => `${p} discount`, total: "Total", totalFrom: "Total (starting from)",
+    order: (lines, c) => `Hi Obelisk 👋\nI'd like a custom package:\n${lines}\nPieces: ${num(c.count)}\nSubtotal: ${egp(c.sub)}` + (c.disc ? `\n${pct(c.tier.percent)} discount: - ${egp(c.disc)}\nTotal: ${c.from ? "from " : ""}${egp(c.total)}` : ""),
+    fromTag: " (from)", contact: "Hi Obelisk 👋 I'd like to talk about a project.", more: "Show more work", view: "VIEW", play: "PLAY",
+    catName: { reels: "Reel", motion: "Motion", identity: "Identity", social: "Social" }, endTitle: "That's just a slice.<br>The full portfolio is below.", endBtn: "Keep browsing",
+    profile: "Profile", skills: "Tools & skills", owners: "owners",
+  } : {
+    from: "يبدأ من ", piece: (n) => qt(n), perPiece: (a, b) => `يعني ${num(a)} جنيه للقطعة بدل ${num(b)}`,
+    perVideo: (a, b) => `يعني ${num(a)} جنيه للفيديو بالثمبنيل بدل ${num(b)}`, hot: "الأكثر طلبًا", choose: (n) => `اختار ${n}`,
+    pkgMsg: (n, t, p, l) => `أهلاً أوبليسك 👋\nعايز أشترك في باقة ${n} (${t}) بـ ${p}.\n${l}`, add: "ضيفها لباقتي +",
+    singleTitle: "الخدمات والأسعار", singleSub: "كل خدمة بسعرها لوحدها، من الهوية لحد المحتوى. دوس «ضيفها» وابني باقتك.",
+    empty: "لسه ما اخترتش حاجة. ابدأ بعلامة + جنب أي خدمة.", lessAria: "أقل", moreAria: "أكتر", addAria: (n) => `إضافة ${n}`, countAria: (n) => `عدد ${n}`,
+    added: (n) => `اتضافت «${n}» لباقتك`, pickFirst: "اختار خدمة واحدة على الأقل الأول", nothing: "لسه ما اخترتش حاجة",
+    copied: "اتنسخ الطلب ✓", copyFail: "ما قدرتش أنسخ، جرّب واتساب",
+    meterStart: (m, p) => `اختار ${qt(m)} وافتح خصم ${p}`, meterNext: (n, p) => `ضيف ${qt(n)} كمان وافتح خصم ${p}`,
+    meterHalf: (n) => `ضيف ${qt(n)} كمان والسعر ينزل للنص`, meterDone: "السعر نزل للنص على باقتك ✓",
+    unlocked: (p) => `اتفتحلك خصم ${p}`, halfToast: "مبروك! السعر نزل للنص", excluded: "الموقع والأبلكيشن مش داخلين في عدد القطع ولا في الخصم.",
+    disc: (p) => `خصم ${p}`, total: "الإجمالي", totalFrom: "الإجمالي (يبدأ من)",
+    order: (lines, c) => `أهلاً أوبليسك 👋\nعايز أطلب باقة مخصصة:\n${lines}\nعدد القطع: ${num(c.count)}\nالإجمالي: ${egp(c.sub)}` + (c.disc ? `\nخصم ${pct(c.tier.percent)}: - ${egp(c.disc)}\nالإجمالي بعد الخصم: ${c.from ? "يبدأ من " : ""}${egp(c.total)}` : ""),
+    fromTag: " (يبدأ من)", contact: "أهلاً أوبليسك 👋 عايز أتكلم عن مشروع.", more: "اعرض شغل أكتر", view: "VIEW", play: "PLAY",
+    catName: { reels: "ريلز", motion: "موشن", identity: "هوية", social: "سوشيال" }, endTitle: "ده جزء صغير.<br>الباقي في البورتفوليو تحت.", endBtn: "كمّل تفرّج",
+    profile: "البروفايل", skills: "الأدوات والمهارات", owners: "أصحاب",
+  };
 
   if (hasGSAP && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
-  // ---------------- toast ----------------
   let toastT;
   function toast(msg) {
     const t = $("#toast"); if (!t) return;
     t.textContent = msg; t.classList.add("is-on");
-    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("is-on"), 2600);
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("is-on"), 2800);
   }
+  const fig = (w) => `<img src="${w.img}" alt="${L({ ar: w.t, en: w.te })}" width="${w.w}" height="${w.h}" loading="lazy" decoding="async">`;
+  const title = (w) => (EN ? w.te : w.t);
+  const sub = (w) => (EN ? w.se : w.s);
 
   // ================= RENDER =================
-  // services
   const svcGrid = $("#svcGrid");
   if (svcGrid) {
     svcGrid.innerHTML = D.services.map((g, i) => `
       <article class="svc" data-tilt>
-        <div class="svc-num"><span>0${i + 1}</span><span>${g.en}</span></div>
+        <div class="svc-num"><span>0${i + 1}</span><span>${g.tag}</span></div>
         <div class="svc-icon"><img src="assets/motifs/${g.motif}.svg" alt=""></div>
-        <h3>${g.group}</h3>
-        <ul>${g.items.map((it) => `<li><span>${it.name}<small>${it.note}</small></span><b>${it.from ? "يبدأ من " : ""}${egp(it.price)}</b></li>`).join("")}</ul>
+        <h3>${L(g.group)}</h3>
+        <ul>${g.items.map((it) => `<li><span>${L(it.name)}<small>${L(it.note)}</small></span><b>${it.from ? T.from : ""}${egp(it.price)}</b></li>`).join("")}</ul>
       </article>`).join("");
   }
 
   // featured horizontal
+  const featured = D.featured.map((f) => WORKS.find((w) => w.img.endsWith("/" + f))).filter(Boolean);
   const htrack = $("#htrack");
   if (htrack) {
-    htrack.innerHTML = D.featured.map((w, i) => `
-      <article class="hcard ${w.tall ? "tall" : ""}" data-view data-idx="${i}" data-src="featured">
-        <span class="tag">${w.by === "m" ? "Mawardy" : "Gohary"}</span>
+    htrack.innerHTML = featured.map((w, i) => `
+      <article class="hcard" data-view data-idx="${i}" data-src="featured" style="aspect-ratio:${w.w}/${w.h}">
+        <span class="tag">${T.catName[w.cat]}</span>
         ${w.video ? playIcon : ""}
-        <img src="${w.img}" alt="${w.t}" loading="lazy">
-        <div class="hcard-info"><b>${w.t}</b><span>${w.s}</span></div>
+        ${fig(w)}
+        <div class="hcard-info"><b>${title(w)}</b><span>${sub(w)}</span></div>
       </article>`).join("") + `
-      <div class="hscroll-end"><h3 class="h-m">ده جزء صغير.<br>الباقي في البورتفوليو تحت.</h3><a class="btn magnetic" href="#wall">كمّل تفرّج ${arrow}</a></div>`;
+      <div class="hscroll-end"><h3 class="h-m">${T.endTitle}</h3><a class="btn magnetic" href="#wall">${T.endBtn} ${arrow}</a></div>`;
   }
 
-  // wall
+  // wall with filters + pagination
   const wall = $("#wall");
-  if (wall) {
-    const catName = { reels: "REELS", motion: "MOTION", identity: "IDENTITY", social: "SOCIAL" };
-    wall.innerHTML = D.wall.map((w, i) => `
-      <article class="wcard" data-cat="${w.cat}" data-view data-idx="${i}" data-src="wall">
+  const PAGE = 24;
+  let wallFilter = "all", wallShown = PAGE, wallList = WORKS;
+  function renderWall(animateFrom = 0) {
+    if (!wall) return;
+    wallList = wallFilter === "all" ? WORKS : WORKS.filter((w) => w.cat === wallFilter);
+    const slice = wallList.slice(0, wallShown);
+    wall.innerHTML = slice.map((w, i) => `
+      <article class="wcard" data-view data-idx="${i}" data-src="wall">
         ${w.video ? playIcon : ""}
-        <img src="${w.img}" alt="${w.t}" loading="lazy">
-        <div class="cap"><small>${catName[w.cat]} · ${w.by === "m" ? "MAWARDY" : "GOHARY"}</small>${w.t}</div>
+        ${fig(w)}
+        <div class="cap"><small>${T.catName[w.cat]} · ${sub(w)}</small>${title(w)}</div>
       </article>`).join("");
+    const more = $("#wallMore");
+    if (more) { more.style.display = wallShown < wallList.length ? "" : "none"; $("span", more).textContent = `${T.more} (${num(wallList.length - wallShown)})`; }
+    bindHoverPlay();
+    if (hasGSAP && !reduce) {
+      const cards = $$(".wcard", wall).slice(animateFrom);
+      gsap.fromTo(cards, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .035, ease: "expo.out", clearProps: "transform" });
+    }
+    if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 60);
   }
+  renderWall();
+  const moreBtn = $("#wallMore");
+  if (moreBtn) moreBtn.addEventListener("click", () => { const from = wallShown; wallShown += PAGE; renderWall(from); });
+  const filters = $("#filters");
+  if (filters) filters.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $$("button", filters).forEach((x) => x.classList.toggle("is-on", x === b));
+    wallFilter = b.dataset.f; wallShown = PAGE; renderWall();
+  });
+
+  function bindHoverPlay() {
+    if (!fine) return;
+    $$(".wcard", wall).forEach((card) => {
+      const item = wallList[+card.dataset.idx];
+      if (!item || !item.video) return;
+      let v, timer;
+      card.addEventListener("mouseenter", () => {
+        timer = setTimeout(() => {
+          if (!v) { v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.src = item.video; card.appendChild(v); v.addEventListener("playing", () => card.classList.add("is-playing")); }
+          v.play().catch(() => {});
+        }, 220);
+      });
+      card.addEventListener("mouseleave", () => { clearTimeout(timer); if (v) { v.pause(); card.classList.remove("is-playing"); } });
+    });
+  }
+  const source = (src) => (src === "featured" ? featured : wallList);
 
   // clients
   const ct = $("#clientsTrack");
@@ -70,18 +152,19 @@
     ct.innerHTML = row + row;
   }
 
-  // team duo (home)
+  // owners (home)
+  const about = page("about.html", "about-en.html");
   const duo = $("#duo");
   if (duo) {
     duo.innerHTML = D.team.map((p) => `
       <article class="person" data-reveal>
         <div class="sun"></div>
-        <img class="ph" src="${p.photo}" alt="${p.name}" loading="lazy">
+        <img class="ph" src="${p.photo}" alt="${L(p.name)}" loading="lazy">
         <div class="meta">
-          <span class="en">${p.roleEn}</span>
-          <h3>${p.name}</h3>
-          <p>${p.stats.slice(0, 2).map((s) => `${s.s === "+" ? "+" : ""}${s.v}${s.s === "K+" ? "K+" : ""} ${s.l}`).join(" · ")}</p>
-          <a class="btn cream" href="about.html#${p.id}" data-transition>البروفايل ${arrow}</a>
+          <span class="badge">${L(p.role)}</span>
+          <h3>${L(p.name)}</h3>
+          <span class="craft en">${p.craft}</span>
+          <a class="btn cream" href="${about}#${p.id}" data-transition>${T.profile} ${arrow}</a>
         </div>
       </article>`).join("");
   }
@@ -90,24 +173,24 @@
   const profiles = $("#profiles");
   if (profiles) {
     profiles.innerHTML = D.team.map((p, i) => `
-      <section class="sec ${i % 2 ? "" : ""}" id="${p.id}" style="${i ? "padding-top:0" : ""}">
+      <section class="sec" id="${p.id}" style="${i ? "padding-top:0" : ""}">
         <div class="wrap profile ${i % 2 ? "rev" : ""}">
           <div class="p-visual" data-reveal>
             <div class="sun"></div>
-            <img src="${p.photo}" alt="${p.name}">
-            <span class="p-name">${p.en.toUpperCase()}</span>
+            <img src="${p.photo}" alt="${L(p.name)}">
+            <span class="p-name">${p.name.en.toUpperCase()}</span>
           </div>
           <div class="p-body">
-            <div style="display:grid;gap:12px">
-              <span class="role">${p.roleEn}</span>
-              <h2 class="h-l" data-split="lines">${p.name}</h2>
-              <p style="margin:0;font-weight:600;color:var(--copper)">${p.role}</p>
+            <div class="p-head">
+              <span class="badge dark">${L(p.role)}</span>
+              <h2 class="h-l" data-split="lines">${L(p.name)}</h2>
+              <span class="role en">${p.craft}</span>
             </div>
-            <p class="lead" style="opacity:.9" data-fade>${p.bio}</p>
-            <div class="p-stats">${p.stats.map((s) => `<div data-fade><b>${s.s === "+" || s.s === "K+" ? "" : ""}<span data-count="${s.v}">0</span>${s.s}</b><span>${s.l}</span></div>`).join("")}</div>
-            <div data-fade><h4 style="margin:0 0 12px;font-size:15px;color:var(--copper)">الأدوات والمهارات</h4><div class="chips">${p.skills.map((s) => `<span>${s}</span>`).join("")}</div></div>
-            <div class="tl" data-fade>${p.timeline.map((t) => `<div class="tl-item"><span class="y">${t.y}</span><div><h5>${t.t}</h5><p>${t.d}</p></div></div>`).join("")}</div>
-            <div class="p-links" data-fade>${p.links.map((l) => `<a href="${l.u}" target="_blank" rel="noopener">${l.n} ↗</a>`).join("")}</div>
+            <p class="lead" data-fade>${L(p.bio)}</p>
+            <div class="p-stats">${p.stats.map((s) => `<div data-fade><b><span data-count="${s.v}">0</span>${s.s === "K+" && !EN ? '<small class="unit">ألف</small>+' : s.s}</b><span>${L(s.l)}</span></div>`).join("")}</div>
+            <div data-fade><h4 class="p-sub">${T.skills}</h4><div class="chips">${p.skills.map((s) => `<span>${L(s)}</span>`).join("")}</div></div>
+            <div class="tl" data-fade>${p.timeline.map((t) => `<div class="tl-item"><span class="y">${L(t.y)}</span><div><h5>${L(t.t)}</h5><p>${L(t.d)}</p></div></div>`).join("")}</div>
+            <div class="p-links" data-fade>${p.links.map((l) => `<a href="${l.u}" target="_blank" rel="noopener">${L(l.n)} ↗</a>`).join("")}</div>
           </div>
         </div>
       </section>`).join("");
@@ -119,34 +202,34 @@
     const P = D.packages;
     const pkgCard = (k, p) => `
       <article class="pkg ${p.tone}" data-tilt>
-        ${p.hot ? '<span class="hot">الأكثر طلبًا</span>' : ""}
+        ${p.hot ? `<span class="hot">${T.hot}</span>` : ""}
         <span class="name en">${p.name}</span>
-        <div class="price"><b>${fmt(p.price)}</b><span>جنيه</span></div>
-        ${p.pieces ? `<span class="per">يعني ${fmt(p.price / p.pieces)} جنيه للقطعة بدل ${fmt(1000)}</span>` : `<span class="per">يعني ${fmt(p.price / p.videos)} جنيه للفيديو بالثمبنيل بدل ${fmt(4000)}</span>`}
-        <ul>${p.lines.map((l) => `<li>${l}</li>`).join("")}</ul>
+        <div class="price"><b>${num(p.price)}</b><span>${EN ? "EGP" : "جنيه"}</span></div>
+        <span class="per">${p.pieces ? T.perPiece(p.price / p.pieces, 1000) : T.perVideo(p.price / p.videos, 4000)}</span>
+        <ul>${L(p.lines).map((l) => `<li>${l}</li>`).join("")}</ul>
         <a class="btn ${p.tone === "orange" ? "dark-btn" : ""} full magnetic" target="_blank" rel="noopener"
-           href="${wa(`أهلاً أوبليسك 👋\nعايز أشترك في باقة ${p.name} (${P[k].title}) بـ ${egp(p.price)}.\n${p.lines.join(" · ")}`)}">اختار ${p.name} ${arrow}</a>
+           href="${wa(T.pkgMsg(p.name, L(P[k].title), egp(p.price), L(p.lines).join(" · ")))}">${T.choose(p.name)} ${arrow}</a>
       </article>`;
     const pkgPanel = (k, on) => `
       <div class="pkg-panel ${on ? "is-on" : ""}" data-panel="${k}">
-        <div class="pkg-banner"><span class="eyebrow">${P[k].en}</span><h3>${P[k].title}</h3><p>${P[k].sub}</p></div>
+        <div class="pkg-banner"><span class="eyebrow">${P[k].tag}</span><h3>${L(P[k].title)}</h3><p>${L(P[k].sub)}</p></div>
         <div class="pkg-grid">${P[k].list.map((p) => pkgCard(k, p)).join("")}</div>
-        <div class="pkg-note"><b>${k === "content" ? "الكمية ثابتة، وجدول النشر مرن" : "كل فيديو مع الثمبنيل بتاعه"}</b><span>${P[k].note}</span></div>
+        <div class="pkg-note"><b>${L(P[k].noteTitle)}</b><span>${L(P[k].note)}</span></div>
       </div>`;
     const single = `
       <div class="pkg-panel" data-panel="single">
-        <div class="pkg-banner"><span class="eyebrow">INDIVIDUAL SERVICES</span><h3>الخدمات والأسعار</h3><p>التسعير لكل خدمة على حدة، من تصميم الهوية لحد إنتاج المحتوى. دوس "ضيف" وابني باقتك.</p></div>
+        <div class="pkg-banner"><span class="eyebrow">INDIVIDUAL SERVICES</span><h3>${T.singleTitle}</h3><p>${T.singleSub}</p></div>
         <div class="single-grid">${D.services.flatMap((g) => g.items.map((it) => `
           <div class="single">
-            <small>${g.en}</small><h4>${it.name}</h4><span class="note">${it.note}</span>
-            <div class="p">${it.from ? '<em style="margin:0 0 0 6px">يبدأ من</em>' : ""}${fmt(it.price)}<em>جنيه</em></div>
-            <button class="btn dark-btn" data-add="${it.id}" style="margin-top:10px;min-height:44px;justify-self:start">ضيف لباقتي +</button>
+            <small>${g.tag}</small><h4>${L(it.name)}</h4><span class="note">${L(it.note)}</span>
+            <div class="p">${it.from ? `<em class="from">${T.from}</em>` : ""}${num(it.price)}<em>${EN ? "EGP" : "جنيه"}</em></div>
+            <button class="btn dark-btn" data-add="${it.id}">${T.add}</button>
           </div>`)).join("")}</div>
       </div>`;
     panels.innerHTML = pkgPanel("content", true) + pkgPanel("youtube") + single;
 
     const tabs = $("#tabs"), pill = $(".pill", tabs);
-    const movePill = (b) => { pill.style.width = b.offsetWidth + "px"; pill.style.right = (tabs.offsetWidth - b.offsetLeft - b.offsetWidth) + "px"; pill.style.top = b.offsetTop + "px"; pill.style.height = b.offsetHeight + "px"; };
+    const movePill = (b) => { pill.style.width = b.offsetWidth + "px"; pill.style.left = b.offsetLeft + "px"; pill.style.top = b.offsetTop + "px"; pill.style.height = b.offsetHeight + "px"; };
     $$("button", tabs).forEach((b) => b.addEventListener("click", () => {
       $$("button", tabs).forEach((x) => x.classList.toggle("is-on", x === b));
       movePill(b);
@@ -158,6 +241,7 @@
     }));
     requestAnimationFrame(() => movePill($("button.is-on", tabs)));
     addEventListener("resize", () => movePill($("button.is-on", tabs)));
+    document.fonts && document.fonts.ready.then(() => movePill($("button.is-on", tabs)));
   }
 
   // ================= BUILDER =================
@@ -165,22 +249,28 @@
   const qty = {};
   const allItems = D.services.flatMap((g) => g.items);
   const byId = Object.fromEntries(allItems.map((i) => [i.id, i]));
-  let wasUnlocked = false;
-  let dockVisible = false;
+  const tiers = [...D.tiers].sort((a, b) => a.min - b.min);
+  let lastTier = 0, dockVisible = false;
   const shown = {};
 
   if (bList) {
-    $("#discMinTxt").textContent = `${fmt(D.discount.min)} قطعة`;
-    $("#discPctTxt").textContent = `${fmt(D.discount.percent)}٪`;
+    const t0 = tiers[0], tN = tiers[tiers.length - 1];
+    const rule = $("#discRule");
+    if (rule) rule.innerHTML = EN
+      ? `Reach <b>${t0.min} pieces</b> and get <b>${t0.percent}% off</b>. Reach <b>${tN.min}</b> and the price <b>drops by half</b>. Website and app aren't included in the count or the discount.`
+      : `لما توصل <b>${qt(t0.min)}</b> بتاخد <b>خصم ${pct(t0.percent)}</b>، ولما توصل <b>${qt(tN.min)}</b> <b>السعر بينزل للنص</b>. الموقع والأبلكيشن مش داخلين في العد ولا في الخصم.`;
+    const marks = $("#meterMarks");
+    if (marks) marks.innerHTML = tiers.map((t) => `<span style="inset-inline-start:${(t.min / tN.min) * 100}%"><i></i>${num(t.min)}</span>`).join("");
+
     bList.innerHTML = D.services.map((g) => `
       <div class="b-group" data-fade>
-        <h4><span class="en">${g.en}</span> ${g.group}</h4>
+        <h4><span class="en">${g.tag}</span> ${L(g.group)}</h4>
         <div class="b-items">${g.items.map((it) => `
           <div class="b-item" data-id="${it.id}">
-            <div><b>${it.name}</b><small>${it.note}</small> · <span class="pr">${it.from ? "يبدأ من " : ""}${egp(it.price)}</span></div>
+            <div class="b-txt"><b>${L(it.name)}</b><small>${L(it.note)} · <span class="pr">${it.from ? T.from : ""}${egp(it.price)}</span>${it.noDiscount ? `<em class="nodisc">${EN ? "not counted in discounts" : "خارج الخصم"}</em>` : ""}</small></div>
             ${it.from
-              ? `<button class="toggle" aria-pressed="false" aria-label="إضافة ${it.name}" data-toggle="${it.id}"><i></i></button>`
-              : `<div class="stepper"><button class="minus" data-step="-1" data-id="${it.id}" aria-label="أقل">−</button><input type="number" min="0" max="999" value="0" inputmode="numeric" data-input="${it.id}" aria-label="عدد ${it.name}"><button class="plus" data-step="1" data-id="${it.id}" aria-label="أكتر">+</button></div>`}
+              ? `<button class="toggle" aria-pressed="false" aria-label="${T.addAria(L(it.name))}" data-toggle="${it.id}"><i></i></button>`
+              : `<div class="stepper"><button class="minus" data-step="-1" data-id="${it.id}" aria-label="${T.lessAria}">−</button><input type="number" min="0" max="999" value="0" inputmode="numeric" data-input="${it.id}" aria-label="${T.countAria(L(it.name))}"><button class="plus" data-step="1" data-id="${it.id}" aria-label="${T.moreAria}">+</button></div>`}
           </div>`).join("")}</div>
       </div>`).join("");
 
@@ -199,25 +289,24 @@
       if (!a) return;
       const it = byId[a.dataset.add];
       setQty(it.id, it.from ? 1 : (qty[it.id] || 0) + 1);
-      toast(`اتضاف "${it.name}" لباقتك`);
+      toast(T.added(L(it.name)));
       scrollToEl("#builder");
     });
     $("#resetBtn").addEventListener("click", () => { Object.keys(qty).forEach((k) => (qty[k] = 0)); syncInputs(); update(); });
     $("#orderBtn").addEventListener("click", () => {
       const c = calc();
-      if (!c.count) { toast("اختار خدمة واحدة على الأقل الأول"); return; }
+      if (!c.lines.length) { toast(T.pickFirst); return; }
       window.open(wa(orderText(c)), "_blank", "noopener");
     });
     $("#copyBtn").addEventListener("click", async () => {
       const c = calc();
-      if (!c.count) { toast("لسه ما اخترتش حاجة"); return; }
-      try { await navigator.clipboard.writeText(orderText(c)); toast("اتنسخ الطلب ✓"); } catch (e) { toast("ما قدرتش أنسخ، جرّب واتساب"); }
+      if (!c.lines.length) { toast(T.nothing); return; }
+      try { await navigator.clipboard.writeText(orderText(c)); toast(T.copied); } catch (e) { toast(T.copyFail); }
     });
     update();
   }
 
   function pop(el) { if (hasGSAP && !reduce) gsap.fromTo(el, { scale: .8 }, { scale: 1, duration: .5, ease: "elastic.out(1,.4)" }); }
-
   function setQty(id, v, fromInput) {
     const it = byId[id];
     v = Math.max(0, Math.min(it.from ? 1 : 999, isNaN(v) ? 0 : v));
@@ -232,68 +321,52 @@
 
   function calc() {
     const lines = allItems.filter((i) => qty[i.id] > 0).map((i) => ({ ...i, q: qty[i.id], sum: qty[i.id] * i.price }));
-    const count = lines.reduce((a, l) => a + l.q, 0);
+    const eligible = lines.filter((l) => !l.noDiscount);
+    const count = eligible.reduce((a, l) => a + l.q, 0);
+    const eligibleSub = eligible.reduce((a, l) => a + l.sum, 0);
     const sub = lines.reduce((a, l) => a + l.sum, 0);
-    const unlocked = count >= D.discount.min;
-    const disc = unlocked ? sub * D.discount.percent / 100 : 0;
-    const from = lines.some((l) => l.from);
-    return { lines, count, sub, disc, total: sub - disc, unlocked, from };
+    const tier = [...tiers].reverse().find((t) => count >= t.min) || null;
+    const disc = tier ? eligibleSub * tier.percent / 100 : 0;
+    return { lines, count, sub, disc, total: sub - disc, tier, from: lines.some((l) => l.from) };
   }
 
   function orderText(c) {
-    let t = "أهلاً أوبليسك 👋\nعايز أطلب باقة مخصصة:\n";
-    c.lines.forEach((l) => (t += `• ${l.from ? "" : fmt(l.q) + " × "}${l.name}${l.from ? " (يبدأ من)" : ""} = ${egp(l.sum)}\n`));
-    t += `\nعدد القطع: ${fmt(c.count)}\nالإجمالي: ${egp(c.sub)}`;
-    if (c.unlocked) t += `\nخصم ${fmt(D.discount.percent)}٪: - ${egp(c.disc)}\nالإجمالي بعد الخصم: ${c.from ? "يبدأ من " : ""}${egp(c.total)}`;
-    return t;
+    const lines = c.lines.map((l) => `• ${l.from ? "" : num(l.q) + " × "}${L(l.name)}${l.from ? T.fromTag : ""} = ${egp(l.sum)}`).join("\n");
+    return T.order(lines + "\n", c);
   }
 
   function update() {
     if (!bList) return;
-    const c = calc(), min = D.discount.min;
+    const c = calc(), tN = tiers[tiers.length - 1];
     $$(".b-item").forEach((el) => el.classList.toggle("is-on", (qty[el.dataset.id] || 0) > 0));
     $("#sLines").innerHTML = c.lines.length
-      ? c.lines.map((l) => `<div class="ln"><span>${l.from ? "" : fmt(l.q) + " × "}${l.name}</span><span>${l.from ? "يبدأ من " : ""}${egp(l.sum)}</span></div>`).join("")
-      : '<div class="s-empty">لسه ما اخترتش حاجة. ابدأ بالـ + جنب أي خدمة.</div>';
-    $("#sCount").textContent = c.count;
-    $("#meterCount").textContent = `${Math.min(c.count, min)}/${min}`;
-    $("#meterBar").style.width = Math.min(100, (c.count / min) * 100) + "%";
+      ? c.lines.map((l) => `<div class="ln"><span>${l.from ? "" : num(l.q) + " × "}${L(l.name)}</span><span>${l.from ? T.from : ""}${egp(l.sum)}</span></div>`).join("")
+      : `<div class="s-empty">${T.empty}</div>`;
+    $("#sCount").textContent = num(c.count);
+    $("#meterCount").textContent = `${num(Math.min(c.count, tN.min))}/${num(tN.min)}`;
+    $("#meterBar").style.width = Math.min(100, (c.count / tN.min) * 100) + "%";
     const meter = $("#meter");
-    meter.classList.toggle("is-unlocked", c.unlocked);
-    $("#meterTxt").textContent = c.unlocked
-      ? `اتفتح خصم ${fmt(D.discount.percent)}٪ على باقتك ✓`
-      : c.count ? `ضيف ${fmt(min - c.count)} قطعة كمان وافتح خصم ${fmt(D.discount.percent)}٪` : `اختار ${fmt(min)} قطعة وافتح الخصم`;
-    $("#sDiscRow").style.display = c.unlocked ? "flex" : "none";
-    $("#sDiscLbl").textContent = `خصم ${fmt(D.discount.percent)}٪`;
+    meter.classList.toggle("is-unlocked", !!c.tier);
+    meter.classList.toggle("is-max", c.tier === tN);
+    const next = tiers.find((t) => c.count < t.min);
+    $("#meterTxt").textContent = !c.count ? T.meterStart(tiers[0].min, pct(tiers[0].percent))
+      : !next ? T.meterDone
+      : next === tN && next.percent >= 50 ? T.meterHalf(next.min - c.count)
+      : T.meterNext(next.min - c.count, pct(next.percent));
+    $("#sDiscRow").style.display = c.tier ? "flex" : "none";
+    if (c.tier) $("#sDiscLbl").textContent = T.disc(pct(c.tier.percent));
     $("#sDisc").textContent = "- " + egp(c.disc);
-    $("#sTotalLbl").textContent = c.from ? "الإجمالي (يبدأ من)" : "الإجمالي";
-    tweenNum("sub", c.sub, (v) => ($("#sSub").innerHTML = c.unlocked ? `<span class="old">${egp(v)}</span>` : egp(v)));
+    $("#sTotalLbl").textContent = c.from ? T.totalFrom : T.total;
+    tweenNum("sub", c.sub, (v) => ($("#sSub").innerHTML = c.tier ? `<span class="old">${egp(v)}</span>` : egp(v)));
     tweenNum("total", c.total, (v) => { $("#sTotal").textContent = egp(v); $("#dockTotal").textContent = egp(v); });
-    $("#dockCount").textContent = `${fmt(c.count)} قطعة${c.unlocked ? ` · خصم ${fmt(D.discount.percent)}٪` : ""}`;
-    $("#bDock").classList.toggle("is-on", c.count > 0 && dockVisible);
+    $("#dockCount").textContent = T.piece(c.count) + (c.tier ? ` · ${T.disc(pct(c.tier.percent))}` : "");
+    $("#bDock").classList.toggle("is-on", c.lines.length > 0 && dockVisible);
+    const hint = $("#sHint"), hasExcluded = c.lines.some((l) => l.noDiscount);
+    hint.classList.toggle("is-on", hasExcluded); hint.textContent = hasExcluded ? T.excluded : "";
 
-    // package hint
-    const hint = $("#sHint"), h = packageHint();
-    hint.classList.toggle("is-on", !!h); hint.innerHTML = h || "";
-
-    if (c.unlocked && !wasUnlocked) { burst(meter); toast(`مبروك! اتفتحلك خصم ${fmt(D.discount.percent)}٪`); }
-    wasUnlocked = c.unlocked;
-  }
-
-  function packageHint() {
-    const P = D.packages, pct = 1 - (calc().unlocked ? D.discount.percent / 100 : 0);
-    const pieces = (qty.reel || 0) + (qty.post || 0);
-    if (pieces >= 20) {
-      const pk = P.content.list.find((p) => p.pieces >= pieces) || P.content.list[P.content.list.length - 1];
-      const cost = Math.min(pieces, pk.pieces) * 1000 * pct;
-      if (pk.price < cost || pk.pieces > pieces) return `<b>نصيحة:</b> باقة <b class="en">${pk.name}</b> فيها ${fmt(pk.pieces)} قطعة محتوى بـ ${egp(pk.price)} بس (${fmt(pk.price / pk.pieces)} جنيه للقطعة). <a href="#packages" style="text-decoration:underline">شوف الباقات</a>`;
-    }
-    const v = Math.min(qty.yt || 0, qty.thumb || 0) || (qty.yt || 0);
-    if (v >= 4) {
-      const pk = P.youtube.list.find((p) => p.videos >= v) || P.youtube.list[P.youtube.list.length - 1];
-      return `<b>نصيحة:</b> باقة <b class="en">${pk.name}</b> فيها ${fmt(pk.videos)} فيديو بالثمبنيل بـ ${egp(pk.price)}. <a href="#packages" style="text-decoration:underline">شوف باقات اليوتيوبرز</a>`;
-    }
-    return "";
+    const level = c.tier ? tiers.indexOf(c.tier) + 1 : 0;
+    if (level > lastTier) { burst(meter); toast(c.tier === tN && c.tier.percent >= 50 ? T.halfToast : T.unlocked(pct(c.tier.percent))); }
+    lastTier = level;
   }
 
   function tweenNum(key, to, render) {
@@ -306,69 +379,35 @@
     if (!hasGSAP || reduce) return;
     const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     const colors = ["#F28A4B", "#DFA6B6", "#F6EADD", "#964A38"];
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < 40; i++) {
       const d = document.createElement("i");
       d.className = "burst";
       d.style.cssText = `left:${cx}px;top:${cy}px;background:${colors[i % 4]};transform:rotate(45deg)`;
       document.body.appendChild(d);
-      const a = Math.random() * Math.PI * 2, dist = 80 + Math.random() * 180;
+      const a = Math.random() * Math.PI * 2, dist = 80 + Math.random() * 200;
       gsap.to(d, { x: Math.cos(a) * dist, y: Math.sin(a) * dist - 60, rotation: 360 + Math.random() * 360, opacity: 0, scale: .4 + Math.random(), duration: 1.1 + Math.random() * .6, ease: "expo.out", onComplete: () => d.remove() });
     }
   }
 
-  if ($("#builder") && "IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => {
-      const sumVisible = e.isIntersecting;
-      dockVisible = !sumVisible && $("#builder").getBoundingClientRect().top < innerHeight && $("#builder").getBoundingClientRect().bottom > 0;
-      $("#bDock").classList.toggle("is-on", dockVisible && calc().count > 0);
-    }, { threshold: 0 }).observe($("#summary"));
-    addEventListener("scroll", () => {
-      const b = $("#builder").getBoundingClientRect(), s = $("#summary").getBoundingClientRect();
-      dockVisible = b.top < innerHeight * .5 && b.bottom > innerHeight * .5 && (s.bottom < 0 || s.top > innerHeight);
-      $("#bDock").classList.toggle("is-on", dockVisible && calc().count > 0);
-    }, { passive: true });
-  }
-
-  // ================= WALL FILTER + HOVER PLAY =================
-  const filters = $("#filters");
-  if (filters) filters.addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    $$("button", filters).forEach((x) => x.classList.toggle("is-on", x === b));
-    const f = b.dataset.f;
-    const cards = $$(".wcard");
-    const apply = () => {
-      cards.forEach((c) => c.classList.toggle("is-hidden", f !== "all" && c.dataset.cat !== f));
-      if (hasGSAP && !reduce) gsap.fromTo(cards.filter((c) => !c.classList.contains("is-hidden")), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .03, ease: "expo.out" });
-      if (window.ScrollTrigger) ScrollTrigger.refresh();
-    };
-    if (hasGSAP && !reduce) gsap.to(cards, { opacity: 0, y: 20, duration: .25, onComplete: apply }); else apply();
-  });
-
-  if (fine) $$(".wcard").forEach((card) => {
-    const item = D.wall[+card.dataset.idx];
-    if (!item.video) return;
-    let v, timer;
-    card.addEventListener("mouseenter", () => {
-      timer = setTimeout(() => {
-        if (!v) { v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.src = item.video; card.appendChild(v); v.addEventListener("playing", () => card.classList.add("is-playing")); }
-        v.play().catch(() => {});
-      }, 220);
-    });
-    card.addEventListener("mouseleave", () => { clearTimeout(timer); if (v) { v.pause(); card.classList.remove("is-playing"); } });
-  });
+  if ($("#builder")) addEventListener("scroll", () => {
+    const b = $("#builder").getBoundingClientRect(), s = $("#summary").getBoundingClientRect();
+    dockVisible = b.top < innerHeight * .5 && b.bottom > innerHeight * .5 && (s.bottom < 0 || s.top > innerHeight);
+    $("#bDock").classList.toggle("is-on", dockVisible && calc().lines.length > 0);
+  }, { passive: true });
 
   // ================= LIGHTBOX =================
   const lb = $("#lb"), lbBox = $("#lbBox");
   function openLB(item) {
-    if (!lb) return;
+    if (!lb || !item) return;
     lbBox.innerHTML = item.video
       ? `<video src="${item.video}" poster="${item.img}" controls autoplay playsinline></video>`
-      : `<img src="${item.img}" alt="${item.t}">`;
+      : `<img src="${item.img}" alt="${title(item)}">`;
+    lbBox.insertAdjacentHTML("beforeend", `<div class="lb-cap">${title(item)} · <span>${sub(item)}</span></div>`);
     lb.classList.add("is-open");
     if (window.__lenis) window.__lenis.stop();
   }
   function closeLB() {
-    if (!lb) return;
+    if (!lb || !lb.classList.contains("is-open")) return;
     lb.classList.remove("is-open");
     const v = $("video", lbBox); if (v) v.pause();
     setTimeout(() => (lbBox.innerHTML = ""), 400);
@@ -376,21 +415,20 @@
   }
   document.addEventListener("click", (e) => {
     const c = e.target.closest("[data-view]");
-    if (c && c.dataset.src) { openLB(D[c.dataset.src][+c.dataset.idx]); return; }
+    if (c && c.dataset.src) { openLB(source(c.dataset.src)[+c.dataset.idx]); return; }
     if (e.target === lb || e.target.closest("#lbClose")) closeLB();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLB(); });
 
-  // ================= MISC LINKS =================
-  const waMain = $("#waMain");
-  if (waMain) waMain.href = wa("أهلاً أوبليسك 👋 عايز أتكلم عن مشروع.");
-
-  // CTA rays
+  // ================= MISC =================
+  $$(".js-wa").forEach((a) => (a.href = wa(T.contact)));
   const raysG = $("#raysG");
   if (raysG) for (let i = 0; i < 48; i++) {
     const a = (i / 48) * Math.PI * 2;
     raysG.insertAdjacentHTML("beforeend", `<line x1="${50 + Math.cos(a) * 8}" y1="${50 + Math.sin(a) * 8}" x2="${50 + Math.cos(a) * 50}" y2="${50 + Math.sin(a) * 50}"/>`);
   }
+  // keep the language switch on the same section
+  $$(".lang").forEach((a) => a.addEventListener("click", () => { if (location.hash) a.href = a.getAttribute("href").split("#")[0] + location.hash; }));
 
   // ================= NAV =================
   const nav = $("#nav");
@@ -422,7 +460,7 @@
   function scrollToEl(sel) {
     const el = typeof sel === "string" ? $(sel) : sel;
     if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: -70, duration: 1.4 }); else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    if (lenis) lenis.scrollTo(el, { offset: -80, duration: 1.4 }); else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="#"]');
@@ -442,7 +480,8 @@
         const v = e.target.closest("[data-view]"), l = e.target.closest("a, button, input");
         cur.classList.toggle("is-view", !!v);
         cur.classList.toggle("is-link", !v && !!l);
-        $("span", cur).textContent = v ? (D[v.dataset.src]?.[+v.dataset.idx]?.video ? "PLAY" : "VIEW") : "";
+        const it = v && source(v.dataset.src)[+v.dataset.idx];
+        $("span", cur).textContent = v ? (it && it.video ? T.play : T.view) : "";
       });
     }
   }
@@ -496,7 +535,7 @@
   // ================= PAGE TRANSITIONS =================
   const curtain = $("#curtain");
   document.addEventListener("click", (e) => {
-    const a = e.target.closest("a[data-transition]");
+    const a = e.target.closest("a[data-transition], a.lang");
     if (!a || e.metaKey || e.ctrlKey || !hasGSAP || reduce || !curtain) return;
     e.preventDefault();
     ss.set("ob-trans", "1");
@@ -514,7 +553,7 @@
     if (!hasGSAP || reduce) return;
     const h1 = $(".hero h1, .about-hero h1");
     const tl = gsap.timeline();
-    if (h1) { splitLines(h1); tl.from($$(".line > span", h1), { yPercent: 115, rotate: 3, duration: 1.3, stagger: .12, ease: "expo.out" }, 0); }
+    if (h1) { splitLines(h1); tl.from($$(".line > span", h1), { yPercent: 115, rotate: RTL ? -3 : 3, duration: 1.3, stagger: .12, ease: "expo.out" }, 0); }
     tl.from($$("[data-hero]"), { y: 30, opacity: 0, duration: 1, stagger: .1, ease: "expo.out" }, .35);
     tl.from(".nav .wrap > *", { y: -30, opacity: 0, duration: .9, stagger: .08, ease: "expo.out" }, .2);
     tl.from(".scroll-hint", { opacity: 0, duration: .8 }, 1);
@@ -560,45 +599,42 @@
   }
 
   // ================= SCROLL ANIMATIONS =================
+  const setCount = (c, v) => (c.textContent = num(v));
   if (!hasGSAP || !window.ScrollTrigger || reduce) {
-    $$("[data-count]").forEach((c) => (c.textContent = c.dataset.count));
+    $$("[data-count]").forEach((c) => setCount(c, +c.dataset.count));
     if (location.hash) setTimeout(() => scrollToEl(location.hash), 100);
     return;
   }
   const mm = gsap.matchMedia();
 
-  // headings (except hero h1)
   $$("[data-split='lines']").forEach((el) => {
     if (el.closest(".hero, .about-hero")) return;
     splitLines(el);
-    gsap.from($$(".line > span", el), { yPercent: 110, rotate: 2, duration: 1.2, stagger: .1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 85%" } });
+    gsap.from($$(".line > span", el), { yPercent: 110, duration: 1.2, stagger: .1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 85%" } });
   });
   $$("[data-fade]").forEach((el) => gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
-  $$(".eyebrow").forEach((el) => gsap.from(el, { x: 30, opacity: 0, duration: .9, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 90%" } }));
+  $$(".eyebrow").forEach((el) => gsap.from(el, { opacity: 0, y: 14, duration: .9, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 90%" } }));
 
-  // hero scroll-out
   if ($(".hero")) {
     ScrollTrigger.create({ trigger: ".hero", start: "top top", end: "bottom top", scrub: true, onUpdate: (s) => window.OB3D && window.OB3D.setScroll(s.progress) });
     gsap.to(".hero .wrap", { yPercent: 25, opacity: .2, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     gsap.to(".hero-pattern", { yPercent: -12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
   }
 
-  // marquees with scroll velocity
+  // marquees (direction-aware)
   $$("[data-marquee]").forEach((track) => {
     const item = track.firstElementChild;
     for (let i = 0; i < 3; i++) track.appendChild(item.cloneNode(true));
-    const dir = +(track.dataset.dir || 1);
+    const dir = +(track.dataset.dir || 1), sign = RTL ? 1 : -1;
     let x = 0, speed = 1;
-    const w = () => item.offsetWidth;
     gsap.ticker.add(() => {
       x += 1.1 * speed * dir;
-      const W = w();
+      const W = item.offsetWidth;
       if (x > W) x -= W; if (x < 0) x += W;
-      gsap.set(track, { x: x });
+      gsap.set(track, { x: x * sign });
       speed += (1 - speed) * .05;
     });
     ScrollTrigger.create({ trigger: track, start: "top bottom", end: "bottom top", onUpdate: (s) => { speed = 1 + Math.min(Math.abs(s.getVelocity()) / 250, 8); } });
-    gsap.fromTo(track, { skewX: 0 }, { skewX: 0 });
   });
 
   // manifesto word fill
@@ -606,9 +642,6 @@
   if (mf) {
     splitWords(mf);
     const words = $$(".word", mf);
-    const style = document.createElement("style");
-    style.textContent = ".manifesto .word.on{color:var(--burgundy)}";
-    document.head.appendChild(style);
     ScrollTrigger.create({
       trigger: mf, start: "top 75%", end: "bottom 45%", scrub: true,
       onUpdate: (s) => {
@@ -618,41 +651,30 @@
     });
   }
 
-  // services cards
   if ($("#svcGrid")) gsap.from(".svc", { y: 80, opacity: 0, rotateX: -12, duration: 1.2, stagger: .1, ease: "expo.out", scrollTrigger: { trigger: "#svcGrid", start: "top 80%" } });
 
   // featured horizontal pin
   const hpin = $("#hpin");
   if (hpin && htrack) {
     mm.add("(min-width: 761px)", () => {
-      const dist = () => Math.max(0, htrack.scrollWidth - innerWidth);
-      const tween = gsap.to(htrack, { x: dist, ease: "none", scrollTrigger: { trigger: hpin, start: "center center", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
-      $$(".hcard img", htrack).forEach((img) => gsap.fromTo(img, { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: { trigger: img.parentElement, containerAnimation: tween, start: "left right", end: "right left", scrub: true } }));
+      const dist = () => Math.max(0, htrack.scrollWidth - innerWidth) * (RTL ? 1 : -1);
+      const tween = gsap.to(htrack, { x: dist, ease: "none", scrollTrigger: { trigger: hpin, start: "center center", end: () => "+=" + Math.abs(dist()), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
+      $$(".hcard img", htrack).forEach((img) => gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: img.parentElement, containerAnimation: tween, start: RTL ? "right left" : "left right", end: RTL ? "left right" : "right left", scrub: true } }));
       return () => gsap.set(htrack, { x: 0 });
     });
-    mm.add("(max-width: 760px)", () => { hpin.style.overflowX = "auto"; hpin.style.webkitOverflowScrolling = "touch"; return () => (hpin.style.overflowX = ""); });
+    mm.add("(max-width: 760px)", () => { hpin.style.overflowX = "auto"; return () => (hpin.style.overflowX = ""); });
     gsap.from(".hcard", { y: 100, opacity: 0, duration: 1.2, stagger: .08, ease: "expo.out", scrollTrigger: { trigger: hpin, start: "top 85%" } });
   }
-
-  // wall batch reveal
-  ScrollTrigger.batch(".wcard", {
-    start: "top 92%",
-    onEnter: (b) => gsap.fromTo(b, { y: 70, opacity: 0, clipPath: "inset(18% 0 0 0 round 16px)" }, { y: 0, opacity: 1, clipPath: "inset(0% 0 0 0 round 16px)", duration: 1.1, stagger: .07, ease: "expo.out", overwrite: true }),
-  });
 
   // counters
   $$("[data-count]").forEach((c) => {
     const to = +c.dataset.count, o = { v: 0 };
-    ScrollTrigger.create({ trigger: c, start: "top 90%", once: true, onEnter: () => gsap.to(o, { v: to, duration: 2.2, ease: "power3.out", onUpdate: () => (c.textContent = Math.round(o.v)) }) });
+    ScrollTrigger.create({ trigger: c, start: "top 92%", once: true, onEnter: () => gsap.to(o, { v: to, duration: 2.2, ease: "power3.out", onUpdate: () => setCount(c, o.v) }) });
   });
 
-  // packages
-  if ($("#pkgPanels")) gsap.from(".pkg-panel.is-on .pkg", { y: 90, opacity: 0, rotateY: 10, duration: 1.2, stagger: .12, ease: "expo.out", scrollTrigger: { trigger: "#pkgPanels", start: "top 75%" } });
+  if ($("#pkgPanels")) gsap.from(".pkg-panel.is-on .pkg", { y: 90, opacity: 0, duration: 1.2, stagger: .12, ease: "expo.out", scrollTrigger: { trigger: "#pkgPanels", start: "top 75%" } });
+  if (bList) gsap.from(".b-item", { y: 30, opacity: 0, duration: .8, stagger: .04, ease: "expo.out", scrollTrigger: { trigger: bList, start: "top 80%" } });
 
-  // builder
-  if (bList) gsap.from(".b-item", { x: 40, opacity: 0, duration: .8, stagger: .04, ease: "expo.out", scrollTrigger: { trigger: bList, start: "top 80%" } });
-
-  // process line
   const proc = $("#process");
   if (proc) {
     mm.add("(min-width: 861px)", () => gsap.to(".process .fillline", { scaleX: 1, ease: "none", scrollTrigger: { trigger: proc, start: "top 75%", end: "bottom 55%", scrub: true } }));
@@ -661,23 +683,17 @@
     gsap.from(".step-dot", { scale: 0, duration: .9, stagger: .15, ease: "back.out(2)", scrollTrigger: { trigger: proc, start: "top 80%" } });
   }
 
-  // generic reveal blocks (people / visuals)
   $$("[data-reveal]").forEach((el) => {
     gsap.from(el, { clipPath: "inset(100% 0 0 0)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: el, start: "top 85%" } });
     const ph = $(".ph, img", el);
-    if (ph) gsap.from(ph, { y: 120, duration: 1.8, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 85%" } });
+    if (ph) gsap.from(ph, { yPercent: 12, opacity: 0, duration: 1.8, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 85%" } });
     const sun = $(".sun", el);
     if (sun) gsap.from(sun, { scale: .2, opacity: 0, duration: 2, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 80%" } });
   });
 
-  // CTA
   if (raysG) gsap.to(".cta-rays", { rotate: 90, ease: "none", scrollTrigger: { trigger: ".cta", start: "top bottom", end: "bottom bottom", scrub: true } });
   if ($(".footer-big span")) gsap.from(".footer-big span", { yPercent: 100, ease: "none", scrollTrigger: { trigger: ".footer-big", start: "top bottom", end: "bottom bottom", scrub: true } });
-
-  // clients fade
-  if (ct) gsap.from(ct, { opacity: 0, x: -100, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ct, start: "top 90%" } });
-
-  // about page extras
+  if (ct) gsap.from(ct, { opacity: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ct, start: "top 90%" } });
   if ($(".about-hero .bg-word")) gsap.to(".about-hero .bg-word", { xPercent: -15, ease: "none", scrollTrigger: { trigger: ".about-hero", start: "top top", end: "bottom top", scrub: true } });
   if ($(".values")) gsap.from(".value", { y: 60, opacity: 0, duration: 1, stagger: .12, ease: "expo.out", scrollTrigger: { trigger: ".values", start: "top 80%" } });
   if ($(".mockups")) $$(".mockups img").forEach((img) => gsap.from(img, { clipPath: "inset(0 0 100% 0 round 20px)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: img, start: "top 88%" } }));

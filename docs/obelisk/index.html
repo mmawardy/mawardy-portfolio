@@ -9,6 +9,7 @@
 <meta property="og:title" content="أوبليسك | Obelisk Agency">
 <meta property="og:description" content="Modern Minds, Ancient Power — هوية، فيديو، موشن، سوشيال، ويب.">
 <meta property="og:image" content="assets/mockups/digital-preview.jpg">
+<link rel="alternate" hreflang="en" href="en.html">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/180.png">
 <link rel="preload" href="assets/fonts/Alexandria.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,12 +17,11 @@
 </head>
 <body class="is-loading">
 
-<!-- ============ PRELOADER ============ -->
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader-panels"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="loader-inner">
     <svg class="loader-mark" viewBox="30 0 120 256">
-      <g class="rays">
+      <g>
         <path class="ray" d="M63 79L36 75"/><path class="ray" d="M66 70L35 52"/><path class="ray" d="M73 63L44 30"/>
         <path class="ray" d="M81 59L63 14"/><path class="ray" d="M90 58L89 4"/><path class="ray" d="M100 59L115 13"/>
         <path class="ray" d="M108 64L135 28"/><path class="ray" d="M114 71L145 50"/><path class="ray" d="M117 81L146 73"/>
@@ -30,17 +30,15 @@
       <path class="body" d="M49 217L39 223L90 250L141 223L131 217"/>
       <path class="fill" d="M99 132L106 128L113 208L99 215Z"/>
     </svg>
-    <div class="loader-word en"><span>O</span><span>B</span><span>E</span><span>L</span><span>I</span><span>S</span><span>K</span></div>
+    <div class="loader-word"><span>O</span><span>B</span><span>E</span><span>L</span><span>I</span><span>S</span><span>K</span></div>
   </div>
-  <div class="loader-count en"><span id="count">000</span></div>
-  <div class="loader-tag en">MODERN MINDS · ANCIENT POWER</div>
+  <div class="loader-count"><span id="count">000</span></div>
+  <div class="loader-tag">MODERN MINDS · ANCIENT POWER</div>
 </div>
 <div class="curtain" id="curtain"><i></i><i></i><i></i><i></i><i></i></div>
-
-<div class="cursor" id="cursor"><span>VIEW</span></div>
+<div class="cursor" id="cursor"><span></span></div>
 <div class="cursor-dot" id="cursorDot"></div>
 
-<!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="nav-logo" href="index.html" aria-label="أوبليسك — الرئيسية"><img src="assets/brand/svg/bilingual-horizontal/burgundy.svg" alt="Obelisk أوبليسك"></a>
@@ -50,9 +48,13 @@
       <a href="#packages">الباقات</a>
       <a href="#builder">صمّم باقتك</a>
       <a href="about.html" data-transition>إحنا مين</a>
+      <a class="lang" href="en.html" hreflang="en" lang="en">EN</a>
       <a class="btn magnetic" href="#contact">ابدأ مشروعك <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
     </nav>
-    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false"><i></i><i></i></button>
+    <div class="nav-mobile-actions">
+      <a class="lang" href="en.html" hreflang="en" lang="en">EN</a>
+      <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false"><i></i><i></i></button>
+    </div>
   </div>
 </header>
 <div class="mobile-menu" id="mobileMenu">
@@ -61,18 +63,17 @@
   <a href="#packages">الباقات <span>PACKAGES</span></a>
   <a href="#builder">صمّم باقتك <span>BUILD</span></a>
   <a href="about.html" data-transition>إحنا مين <span>ABOUT</span></a>
-  <a href="#contact">تواصل <span>CONTACT</span></a>
+  <a href="#contact">تواصل معانا <span>CONTACT</span></a>
 </div>
 
 <main>
-<!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <div class="hero-pattern" data-speed="-0.15"></div>
+  <div class="hero-pattern"></div>
   <canvas id="obelisk3d" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="hero-en en" data-hero>Modern Minds, Ancient Power</span>
-      <h1 data-split="lines">عقول حديثة،<br><span class="accent">بقوة الأجداد.</span></h1>
+      <span class="hero-en" data-hero>Modern Minds, Ancient Power</span>
+      <h1>عقول حديثة،<br><span class="accent">بقوة الأجداد.</span></h1>
       <div class="hero-rotator" data-hero>
         <span>وكالة بتعملّك</span>
         <span class="rotator" id="rotator"><b>هوية تتفتكر</b><b>ريلز توقّف الصباع</b><b>موشن جرافيك</b><b>مونتاج يوتيوب</b><b>مواقع وتطبيقات</b><b>محتوى كل شهر</b></span>
@@ -87,42 +88,37 @@
         <svg viewBox="0 0 128 128"><defs><path id="circ" d="M64 64m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><text><textPath href="#circ">OBELISK AGENCY · EST. 2026 · EGYPT · </textPath></text></svg>
         <img src="assets/brand/svg/symbol/burgundy.svg" alt="">
       </div>
-      <p>هوية · فيديو · موشن · سوشيال · ويب<br>من مصر للخليج.</p>
     </div>
   </div>
-  <div class="scroll-hint en">SCROLL<i></i></div>
+  <div class="scroll-hint">SCROLL<i></i></div>
 </section>
 
-<!-- ============ MARQUEE ============ -->
 <section class="dark marquee" aria-label="خدماتنا">
   <div class="marquee-track" data-marquee>
     <div class="marquee-item"><span>Branding</span><img src="assets/motifs/sun.svg" alt="" style="filter:brightness(0) saturate(100%) invert(67%) sepia(55%) saturate(1000%) hue-rotate(330deg)"><span class="o">Video</span><img src="assets/motifs/eye.svg" alt="" style="filter:invert(1)"><span>Motion</span><img src="assets/motifs/lotus.svg" alt="" style="filter:brightness(0) saturate(100%) invert(67%) sepia(55%) saturate(1000%) hue-rotate(330deg)"><span class="o">Content</span><img src="assets/motifs/ankh.svg" alt="" style="filter:invert(1)"><span>Web &amp; Apps</span><img src="assets/motifs/obelisk.svg" alt="" style="filter:brightness(0) saturate(100%) invert(67%) sepia(55%) saturate(1000%) hue-rotate(330deg)"></div>
   </div>
 </section>
 
-<!-- ============ MANIFESTO ============ -->
 <section class="sec manifesto">
   <div class="wrap">
     <span class="eyebrow">WHO WE ARE · إحنا مين</span>
-    <p data-manifesto style="margin-top:28px">المسلّة اتبنت عشان تفضل واقفة آلاف السنين. وإحنا بنبني براندات بنفس الفكرة: هوية تتفتكر، فيديو يوقّف الصباع، ومحتوى بيبيع كل يوم. اتنين صنّاع، خبرة +١٤ سنة مع أكتر من ١٠٠ براند، في وكالة واحدة اسمها أوبليسك.</p>
+    <p data-manifesto>المسلّة اتبنت عشان تفضل واقفة آلاف السنين، وإحنا بنبني البراندات بنفس الفكرة: هوية تتفتكر، فيديو يوقّف الصباع، ومحتوى بيبيع كل يوم. أوبليسك وكالة يملكها اتنين صنّاع، بخبرة مجمّعة أكتر من ١٤ سنة وأكتر من ١٠٠ براند.</p>
     <div class="manifesto-foot">
       <div class="sig">
-        <img src="assets/team/mohamed.webp" alt="محمد المواردي">
-        <img src="assets/team/gohary.webp" alt="أحمد الجوهري">
-        <div><b>محمد المواردي × أحمد الجوهري</b><br><small style="opacity:.7">المؤسسين</small></div>
+        <span class="faces"><img src="assets/team/mohamed-tv.webp" alt="محمد المواردي"><img src="assets/team/gohary-cat.webp" alt="أحمد الجوهري"></span>
+        <div><b>محمد المواردي و أحمد الجوهري</b><br><small>أصحاب أوبليسك</small></div>
       </div>
       <a class="btn dark-btn magnetic" href="about.html" data-transition>اعرفنا أكتر <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- ============ SERVICES ============ -->
 <section class="sec dark" id="services">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">SERVICES · الخدمات</span>
       <div class="row">
-        <h2 class="h-l" data-split="lines">كل اللي البراند<br>محتاجه، تحت سقف واحد.</h2>
+        <h2 class="h-l" data-split="lines">كل اللي البراند محتاجه،<br>تحت سقف واحد.</h2>
         <p class="lead" data-fade>من اللوجو لحد الريل اللي بيتنشر النهارده. كل خدمة ليها سعر واضح، أو اجمعهم في باقة.</p>
       </div>
     </div>
@@ -130,39 +126,35 @@
   </div>
 </section>
 
-<!-- ============ FEATURED (horizontal) ============ -->
 <section class="wine hscroll" id="work">
-  <div class="wrap" style="padding-top:clamp(80px,10vw,140px);padding-bottom:40px">
+  <div class="wrap" style="padding-top:clamp(90px,10vw,150px);padding-bottom:50px">
     <div class="sec-head" style="margin-bottom:0">
       <span class="eyebrow">SELECTED WORK · شغل مختار</span>
       <h2 class="h-l" data-split="lines">شغل اتعمل بإيدينا.</h2>
     </div>
   </div>
-  <div class="hscroll-pin" id="hpin" style="padding-bottom:clamp(80px,10vw,120px)">
+  <div id="hpin" style="padding-bottom:clamp(90px,10vw,130px)">
     <div class="hscroll-track" id="htrack"></div>
   </div>
 </section>
 
-<!-- ============ STATS ============ -->
-<section class="sec dark" style="padding-block:clamp(70px,9vw,120px)">
+<section class="sec dark" style="padding-block:clamp(80px,9vw,130px)">
   <div class="wrap">
     <div class="stats">
       <div class="stat"><b><span data-count="14">0</span>+</b><span>سنة خبرة مجمّعة</span></div>
       <div class="stat"><b><span data-count="100">0</span>+</b><span>براند في مصر والخليج</span></div>
-      <div class="stat"><b><span data-count="260">0</span>+</b><span>فيديو وتصميم منشور</span></div>
-      <div class="stat"><b><span data-count="100">0</span>K+</b><span>تنزيل لتطبيق واحد عملناه</span></div>
+      <div class="stat"><b><span data-count="1000">0</span>+</b><span>مشروع اتسلّم</span></div>
+      <div class="stat"><b><span data-count="100">0</span><small class="unit">ألف</small>+</b><span>تنزيل لتطبيق عملناه</span></div>
     </div>
   </div>
 </section>
 
-<!-- ============ CLIENTS ============ -->
 <section class="dark clients" aria-label="براندات اشتغلنا معاها">
-  <div class="wrap" style="margin-bottom:30px"><span class="eyebrow">WORKED WITH · اشتغلنا مع</span></div>
+  <div class="wrap" style="margin-bottom:34px"><span class="eyebrow">WORKED WITH · اشتغلنا مع</span></div>
   <div class="clients-track" id="clientsTrack"></div>
 </section>
 
-<!-- ============ WORK WALL ============ -->
-<section class="sec">
+<section class="sec" id="portfolio">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">PORTFOLIO · البورتفوليو</span>
@@ -178,23 +170,22 @@
       </div>
     </div>
     <div class="wall" id="wall"></div>
+    <div class="wall-more"><button class="btn dark-btn magnetic" id="wallMore"><span>اعرض شغل أكتر</span></button></div>
   </div>
 </section>
 
-<!-- ============ ORANGE MARQUEE ============ -->
 <section class="marquee orange" aria-hidden="true">
   <div class="marquee-track" data-marquee data-dir="-1">
-    <div class="marquee-item"><span>Pick a package</span><img src="assets/motifs/sun.svg" alt=""><span class="o">or build your own</span><img src="assets/motifs/obelisk.svg" alt=""><span>اختار باقتك</span><img src="assets/motifs/lotus.svg" alt=""><span class="o">أو صمّمها</span><img src="assets/motifs/eye.svg" alt=""></div>
+    <div class="marquee-item"><span>Pick a package</span><img src="assets/motifs/sun.svg" alt=""><span class="o">or build your own</span><img src="assets/motifs/obelisk.svg" alt=""><span class="ar-word">اختار باقتك</span><img src="assets/motifs/lotus.svg" alt=""><span class="o ar-word">أو صمّمها</span><img src="assets/motifs/eye.svg" alt=""></div>
   </div>
 </section>
 
-<!-- ============ PACKAGES ============ -->
 <section class="sec" id="packages">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">SERVICES &amp; PACKAGES · الباقات</span>
       <div class="row">
-        <h2 class="h-l" data-split="lines">باقات جاهزة،<br>أسعار واضحة.</h2>
+        <h2 class="h-l" data-split="lines">باقات جاهزة،<br>وأسعار واضحة.</h2>
         <div class="tabs" id="tabs" role="tablist">
           <span class="pill"></span>
           <button class="is-on" data-tab="content" role="tab">باقات المحتوى</button>
@@ -204,41 +195,41 @@
       </div>
     </div>
     <div id="pkgPanels"></div>
-    <p style="margin-top:22px;font-size:13px;opacity:.65">الأسعار بالجنيه المصري. سعر الهوية البصرية والويب سايت والأبلكيشن بيتحدد حسب نطاق المشروع، بداية من الأسعار الموضحة.</p>
+    <p style="margin-top:24px;font-size:13.5px;line-height:1.8;opacity:.7">الأسعار بالجنيه المصري. سعر الهوية البصرية والويب سايت والأبلكيشن بيتحدد حسب حجم المشروع، وبيبدأ من الأسعار المكتوبة.</p>
   </div>
 </section>
 
-<!-- ============ BUILDER ============ -->
 <section class="sec dark" id="builder">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">BUILD YOUR PACKAGE · صمّم باقتك</span>
       <div class="row">
         <h2 class="h-l" data-split="lines">باقة على مقاسك<br>بالظبط.</h2>
-        <p class="lead" data-fade>اختار اللي محتاجه من كل خدمة. لما توصل <b style="color:var(--orange)" id="discMinTxt">٢٠ قطعة</b> أو أكتر، بيتفتحلك خصم <b style="color:var(--orange)" id="discPctTxt">١٠٪</b> على الباقة كلها.</p>
+        <p class="lead" data-fade id="discRule"></p>
       </div>
     </div>
     <div class="builder">
       <div class="b-list" id="bList"></div>
       <aside class="summary" id="summary" aria-live="polite">
         <h4>باقتك <span class="en">YOUR PACKAGE</span></h4>
-        <div class="s-lines" id="sLines"><div class="s-empty">لسه ما اخترتش حاجة. ابدأ بالـ + جنب أي خدمة.</div></div>
+        <div class="s-lines" id="sLines"></div>
         <div class="meter" id="meter">
-          <div class="meter-top"><span id="meterTxt">اختار ٢٠ قطعة وافتح الخصم</span><span class="en" id="meterCount">0/20</span></div>
+          <div class="meter-top"><span id="meterTxt"></span><span class="en" id="meterCount">0/30</span></div>
           <div class="meter-bar"><i id="meterBar"></i></div>
+          <div class="meter-marks" id="meterMarks"></div>
         </div>
         <div class="s-totals">
-          <div class="ln"><span>عدد القطع</span><b class="en" id="sCount">0</b></div>
+          <div class="ln"><span>عدد القطع</span><b class="en" id="sCount">٠</b></div>
           <div class="ln"><span>الإجمالي قبل الخصم</span><span id="sSub">٠ جنيه</span></div>
           <div class="ln disc" id="sDiscRow" style="display:none"><span id="sDiscLbl">خصم</span><span id="sDisc">٠</span></div>
         </div>
-        <div class="s-total"><span id="sTotalLbl">الإجمالي</span><b id="sTotal">٠</b></div>
+        <div class="s-total"><span id="sTotalLbl">الإجمالي</span><b id="sTotal">٠ جنيه</b></div>
         <div class="s-hint" id="sHint"></div>
         <div class="s-actions">
           <button class="btn full magnetic" id="orderBtn">اطلب الباقة دي على واتساب <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
           <div class="row">
-            <button class="btn ghost" id="copyBtn" style="color:var(--burgundy)">انسخ الطلب</button>
-            <button class="btn ghost" id="resetBtn" style="color:var(--burgundy)">ابدأ من الأول</button>
+            <button class="btn ghost" id="copyBtn">انسخ الطلب</button>
+            <button class="btn ghost" id="resetBtn">ابدأ من الأول</button>
           </div>
         </div>
       </aside>
@@ -247,7 +238,6 @@
 </section>
 <div class="b-dock" id="bDock"><div><small id="dockCount">٠ قطعة</small><b id="dockTotal">٠ جنيه</b></div><a class="btn" href="#summary">شوف باقتك</a></div>
 
-<!-- ============ PROCESS ============ -->
 <section class="sec">
   <div class="wrap">
     <div class="sec-head">
@@ -258,43 +248,41 @@
       <i class="fillline"></i>
       <div class="step"><div class="step-dot"><img src="assets/motifs/eye.svg" alt=""></div><b>01</b><h4>نسمعك</h4><p>نفهم البراند والجمهور والهدف، ونحدد محتاج إيه بالظبط.</p></div>
       <div class="step"><div class="step-dot"><img src="assets/motifs/reed.svg" alt=""></div><b>02</b><h4>نخطط</h4><p>خطة محتوى وجدول نشر وفكرة واضحة لكل قطعة.</p></div>
-      <div class="step"><div class="step-dot"><img src="assets/motifs/lotus.svg" alt=""></div><b>03</b><h4>ننفّذ</h4><p>تصميم ومونتاج وموشن وساوند، بمراجعات لحد ما تبقى راضي.</p></div>
-      <div class="step"><div class="step-dot"><img src="assets/motifs/sun.svg" alt=""></div><b>04</b><h4>ننشر ونكبّر</h4><p>نسلّم في ميعادنا، ونتابع الأرقام عشان الشهر الجاي يبقى أحسن.</p></div>
+      <div class="step"><div class="step-dot"><img src="assets/motifs/lotus.svg" alt=""></div><b>03</b><h4>ننفّذ</h4><p>تصميم ومونتاج وموشن وساوند، ومراجعات لحد ما تبقى راضي.</p></div>
+      <div class="step"><div class="step-dot"><img src="assets/motifs/sun.svg" alt=""></div><b>04</b><h4>ننشر ونكبّر</h4><p>بنسلّم في ميعادنا، ونتابع الأرقام عشان الشهر اللي بعده يبقى أحسن.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ TEAM TEASER ============ -->
 <section class="sec" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">THE FOUNDERS · المؤسسين</span>
+      <span class="eyebrow">THE OWNERS · أصحاب أوبليسك</span>
       <div class="row">
         <h2 class="h-l" data-split="lines">اتنين صنّاع،<br>وكالة واحدة.</h2>
-        <a class="btn dark-btn magnetic" href="about.html" data-transition>الصفحة كاملة <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        <a class="btn dark-btn magnetic" href="about.html" data-transition>اعرفهم أكتر <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
       </div>
     </div>
     <div class="duo" id="duo"></div>
   </div>
 </section>
 
-<!-- ============ CTA / FOOTER ============ -->
 <footer class="dark cta" id="contact">
   <svg class="cta-rays" viewBox="0 0 100 100" aria-hidden="true"><g id="raysG" stroke="#F28A4B" stroke-width=".25"></g></svg>
   <div class="wrap">
     <span class="eyebrow">LET'S BUILD · يلا نبني</span>
     <h2 data-split="lines">جاهز تسيب<br><span class="accent">أثر؟</span></h2>
-    <p class="lead" style="margin:0">ابعتلنا على واتساب وقولنا عايز إيه، وهنرد عليك بخطة وسعر في نفس اليوم.</p>
+    <p class="lead">ابعتلنا على واتساب وقولنا عايز إيه، وهنرد عليك بخطة وسعر في نفس اليوم.</p>
     <div class="hero-cta" style="justify-content:center">
-      <a class="btn magnetic" id="waMain" href="#" target="_blank" rel="noopener">كلّمنا على واتساب <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+      <a class="btn magnetic js-wa" href="https://wa.me/201065295984" target="_blank" rel="noopener">كلّمنا على واتساب <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
       <a class="btn ghost magnetic" href="#builder">صمّم باقتك</a>
     </div>
   </div>
-  <div class="wrap footer-row" style="margin-top:clamp(70px,9vw,120px)">
+  <div class="wrap footer-row" style="margin-top:clamp(80px,9vw,130px)">
     <div class="col"><b>OBELISK</b><img src="assets/brand/svg/bilingual-horizontal/burgundy.svg" alt="Obelisk" style="height:44px;width:auto"><span style="opacity:.7;font-size:14px">Modern Minds, Ancient Power</span></div>
-    <div class="col"><b>المواردي</b><a href="https://www.mawardy.space" target="_blank" rel="noopener">mawardy.space</a><a href="https://www.behance.net/mohamedalmawar" target="_blank" rel="noopener">Behance</a><a href="https://wa.me/201065295984" target="_blank" rel="noopener">واتساب</a></div>
-    <div class="col"><b>الجوهري</b><a href="https://www.gohary.online" target="_blank" rel="noopener">gohary.online</a><a href="https://www.behance.net/ahmedelgohary20" target="_blank" rel="noopener">Behance</a><a href="https://wa.me/201005242871" target="_blank" rel="noopener">واتساب</a></div>
-    <div class="col"><b>الموقع</b><a href="#services">الخدمات</a><a href="#packages">الباقات</a><a href="about.html" data-transition>إحنا مين</a></div>
+    <div class="col"><b>محمد المواردي</b><a href="https://www.mawardy.space" target="_blank" rel="noopener">mawardy.space</a><a href="https://www.behance.net/mohamedalmawar" target="_blank" rel="noopener">Behance</a><a href="https://wa.me/201065295984" target="_blank" rel="noopener">واتساب</a></div>
+    <div class="col"><b>أحمد الجوهري</b><a href="https://www.gohary.online" target="_blank" rel="noopener">gohary.online</a><a href="https://www.behance.net/ahmedelgohary20" target="_blank" rel="noopener">Behance</a><a href="https://wa.me/201005242871" target="_blank" rel="noopener">واتساب</a></div>
+    <div class="col"><b>الموقع</b><a href="#services">الخدمات</a><a href="#packages">الباقات</a><a href="about.html" data-transition>إحنا مين</a><a href="en.html" lang="en">English</a></div>
   </div>
   <div class="footer-big" aria-hidden="true"><span>OBELISK</span></div>
 </footer>
@@ -304,13 +292,14 @@
   <button class="lb-close" id="lbClose" aria-label="إغلاق">×</button>
   <div class="lb-box" id="lbBox"></div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="data.js"></script>
+<script src="works.js"></script>
 <script src="obelisk3d.js"></script>
 <script src="main.js"></script>
 </body>
