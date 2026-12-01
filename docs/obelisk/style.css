@@ -577,3 +577,19 @@ p { margin: 0; }
 [dir="ltr"] .hero h1 { font-size: clamp(44px, 6.2vw, 100px); }
 .person .ph { top: 24px; width: min(82%, 500px); }
 @media (max-width: 600px) { .rotator { min-width: 100%; } }
+
+/* ===== v3: one line for the rotator, uniform work grid ===== */
+.hero-rotator { align-items: center; }
+.rotator { display: inline-grid; height: 1.6em; line-height: 1.6em; vertical-align: middle; }
+.rotator b { position: static; grid-area: 1 / 1; line-height: 1.6em; }
+
+.hcard { aspect-ratio: 4 / 5; }
+.hcard img.bg, .wcard img.bg { position: absolute; inset: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(22px) saturate(1.1) brightness(.55); transform: none !important; }
+.hcard img.fg, .wcard img.fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.hcard:hover img.fg, .wcard:hover img.fg { transform: scale(1.03); }
+
+.wall { columns: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.wcard { margin: 0; aspect-ratio: 4 / 5; background: var(--wine); }
+.wcard video { object-fit: contain; background: transparent; }
+@media (max-width: 1100px) { .wall { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .wall { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
