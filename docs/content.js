@@ -243,6 +243,13 @@ window.SITE = {
       ],
     },
     {
+      title: { ar: "فيميل جيم", en: "Female Gym" },
+      desc: { ar: "ريلز تمارين لكوتشات البنات: هوك يشد، أسماء التمارين بالإنجليزي، كابشن كلمة بكلمة، وعلامة حمرا متتبَّعة فريم بفريم على العضلة اللي شغالة، بألوان الأبيض والأصفر.", en: "Workout reels for female coaches: a scroll-stopping hook, English exercise names, word-by-word captions and a red mark tracked frame by frame on the working muscle, in a white and yellow look." },
+      items: [
+        { title: { ar: "بوش داي — اليوم الأول", en: "Push Day — Day 1" }, topic: "FITNESS", video: `${VIDEO_BASE}femalegym-push-day.mp4`, poster: "assets/posters/femalegym-push-day.jpg" },
+      ],
+    },
+    {
       title: { ar: "dahabe للمجوهرات", en: "dahabe · Saeed Jewelry" },
       desc: { ar: "فيلم سينمائي بالذكاء الاصطناعي لأسورة دهب عيار 21: موديل لابسة القطعة والكاميرا بتلف حواليها وتبيّن تفاصيل الضفيرة بالتلات ألوان.", en: "An AI cinematic film for a 21K gold bracelet: a model wearing the piece while the camera orbits to show every strand of the tri-colour braid." },
       items: [
