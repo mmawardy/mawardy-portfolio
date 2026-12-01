@@ -75,7 +75,7 @@ window.OB = {
 
   // ---------------- الشغل المختار (أفقي) — أسماء ملفات من works.js ----------------
   featured: [
-    "awada-black-november.jpg", "al-hawra-identity-01.webp", "dahabe-cinematic-bracelet.jpg", "motion-still-26.webp",
+    "awada-black-november.jpg", "al-hawra-identity-01.webp", "dahabe-cinematic-bracelet.jpg", "nasonov-wax-bridge-poster.webp",
     "mawardy-app.jpg", "brand-beit-al-nahl-1.webp", "v58.jpg", "social-360-nutrition-1.webp",
     "watad-promo.jpg", "nasonov-saudi-launch-poster.webp", "femalegym-push-day.jpg", "brand-gedo-mosad-1.webp",
   ],
@@ -123,7 +123,7 @@ window.OB = {
       name: { ar: "أحمد الجوهري", en: "Ahmed Elgohary" },
       role: { ar: "المالك والمدير الإبداعي", en: "Owner & Creative Director" },
       craft: "BRANDING · DESIGN · MARKETING",
-      photo: "assets/team/gohary-cat.webp",
+      photo: "assets/team/gohary-beanbag.webp",
       bio: {
         ar: "سينيور جرافيك ديزاينر بخبرة أكتر من ٦ سنين، واشتغل من ٢٠٢٠ مع أكتر من ١٠٠ براند في مصر والسعودية. بيجمع بين التصميم وعقلية الماركتنج: هوية بصرية، حملات سوشيال، ديجيتال ماركتنج، مونتاج وموشن جرافيك للبيزنس في مصر والخليج.",
         en: "Senior graphic designer with 6+ years of experience, working with 100+ brands across Egypt and Saudi Arabia since 2020. He pairs design with a marketing mindset: visual identity, social campaigns, digital marketing, video editing and motion graphics for businesses in Egypt and the GCC.",

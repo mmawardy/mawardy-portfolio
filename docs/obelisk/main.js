@@ -31,13 +31,13 @@
     empty: "Nothing picked yet. Start with the + next to any service.", lessAria: "Less", moreAria: "More", addAria: (n) => `Add ${n}`, countAria: (n) => `Number of ${n}`,
     added: (n) => `“${n}” added to your package`, pickFirst: "Pick at least one service first", nothing: "You haven't picked anything yet",
     copied: "Order copied ✓", copyFail: "Couldn't copy. Try WhatsApp instead.",
-    meterStart: (m, p) => `Pick ${m} pieces to unlock ${p} off`, meterNext: (n, p) => `Add ${n} more to unlock ${p} off`,
-    meterHalf: (n) => `${n} more and the price drops by half`, meterDone: "Price cut in half on your package ✓",
-    unlocked: (p) => `Unlocked: ${p} off`, halfToast: "The price just dropped by half!", excluded: "Website and app aren't counted toward discounts.",
+    meterStart: () => `Pick ${tiers[tiers.length - 1].min} pieces and get ${tiers[tiers.length - 1].percent}% off`, meterNext: (n, p) => `Add ${n} more to unlock ${p} off`,
+    meterHalf: (n) => `${n} more pieces and get 50% off`, meterDone: "50% off is on ✓",
+    unlocked: (p) => `Unlocked: ${p} off`, halfToast: "50% off unlocked!", excluded: "Website and app aren't counted toward discounts.",
     disc: (p) => `${p} discount`, total: "Total", totalFrom: "Total (starting from)",
     order: (lines, c) => `Hi Obelisk 👋\nI'd like a custom package:\n${lines}\nPieces: ${num(c.count)}\nSubtotal: ${egp(c.sub)}` + (c.disc ? `\n${pct(c.tier.percent)} discount: - ${egp(c.disc)}\nTotal: ${c.from ? "from " : ""}${egp(c.total)}` : ""),
     fromTag: " (from)", contact: "Hi Obelisk 👋 I'd like to talk about a project.", more: "Show more work", view: "VIEW", play: "PLAY",
-    catName: { reels: "Reel", motion: "Motion", identity: "Identity", social: "Social" }, endTitle: "That's just a slice.<br>The full portfolio is below.", endBtn: "Keep browsing",
+    catName: { reels: "Reel", motion: "Motion", identity: "Identity", logos: "Logo", social: "Social" }, endTitle: "That's just a slice.<br>The full portfolio is below.", endBtn: "Keep browsing",
     profile: "Profile", skills: "Tools & skills", owners: "owners",
   } : {
     from: "يبدأ من ", piece: (n) => qt(n), perPiece: (a, b) => `يعني ${num(a)} جنيه للقطعة بدل ${num(b)}`,
@@ -47,13 +47,13 @@
     empty: "لسه ما اخترتش حاجة. ابدأ بعلامة + جنب أي خدمة.", lessAria: "أقل", moreAria: "أكتر", addAria: (n) => `إضافة ${n}`, countAria: (n) => `عدد ${n}`,
     added: (n) => `اتضافت «${n}» لباقتك`, pickFirst: "اختار خدمة واحدة على الأقل الأول", nothing: "لسه ما اخترتش حاجة",
     copied: "اتنسخ الطلب ✓", copyFail: "ما قدرتش أنسخ، جرّب واتساب",
-    meterStart: (m, p) => `اختار ${qt(m)} وافتح خصم ${p}`, meterNext: (n, p) => `ضيف ${qt(n)} كمان وافتح خصم ${p}`,
-    meterHalf: (n) => `ضيف ${qt(n)} كمان والسعر ينزل للنص`, meterDone: "السعر نزل للنص على باقتك ✓",
-    unlocked: (p) => `اتفتحلك خصم ${p}`, halfToast: "مبروك! السعر نزل للنص", excluded: "الموقع والأبلكيشن مش داخلين في عدد القطع ولا في الخصم.",
+    meterStart: () => `اختار ${qt(tiers[tiers.length - 1].min)} واحصل على عرض ${pct(tiers[tiers.length - 1].percent)}`, meterNext: (n, p) => `ضيف ${qt(n)} كمان وافتح خصم ${p}`,
+    meterHalf: (n) => `ضيف ${qt(n)} كمان واحصل على عرض ٥٠٪`, meterDone: "اتفعّل عرض ٥٠٪ على باقتك ✓",
+    unlocked: (p) => `اتفتحلك خصم ${p}`, halfToast: "مبروك! اتفعّل عرض ٥٠٪", excluded: "الموقع والأبلكيشن مش داخلين في عدد القطع ولا في الخصم.",
     disc: (p) => `خصم ${p}`, total: "الإجمالي", totalFrom: "الإجمالي (يبدأ من)",
     order: (lines, c) => `أهلاً أوبليسك 👋\nعايز أطلب باقة مخصصة:\n${lines}\nعدد القطع: ${num(c.count)}\nالإجمالي: ${egp(c.sub)}` + (c.disc ? `\nخصم ${pct(c.tier.percent)}: - ${egp(c.disc)}\nالإجمالي بعد الخصم: ${c.from ? "يبدأ من " : ""}${egp(c.total)}` : ""),
     fromTag: " (يبدأ من)", contact: "أهلاً أوبليسك 👋 عايز أتكلم عن مشروع.", more: "اعرض شغل أكتر", view: "VIEW", play: "PLAY",
-    catName: { reels: "ريلز", motion: "موشن", identity: "هوية", social: "سوشيال" }, endTitle: "ده جزء صغير.<br>الباقي في البورتفوليو تحت.", endBtn: "كمّل تفرّج",
+    catName: { reels: "ريلز", motion: "موشن", identity: "هوية", logos: "لوجو", social: "سوشيال" }, endTitle: "ده جزء صغير.<br>الباقي في البورتفوليو تحت.", endBtn: "كمّل تفرّج",
     profile: "البروفايل", skills: "الأدوات والمهارات", owners: "أصحاب",
   };
 
@@ -255,8 +255,8 @@
     const t0 = tiers[0], tN = tiers[tiers.length - 1];
     const rule = $("#discRule");
     if (rule) rule.innerHTML = EN
-      ? `Reach <b>${t0.min} pieces</b> and get <b>${t0.percent}% off</b>. Reach <b>${tN.min}</b> and the price <b>drops by half</b>. Website and app aren't included in the count or the discount.`
-      : `لما توصل <b>${qt(t0.min)}</b> بتاخد <b>خصم ${pct(t0.percent)}</b>، ولما توصل <b>${qt(tN.min)}</b> <b>السعر بينزل للنص</b>. الموقع والأبلكيشن مش داخلين في العد ولا في الخصم.`;
+      ? `Reach <b>${t0.min} pieces</b> and get <b>${t0.percent}% off</b>. Reach <b>${tN.min}</b> and get <b>50% off</b>. Website and app aren't included in the count or the discount.`
+      : `لما توصل <b>${qt(t0.min)}</b> بتاخد <b>خصم ${pct(t0.percent)}</b>، ولما توصل <b>${qt(tN.min)}</b> بتاخد <b>عرض ٥٠٪</b>. الموقع والأبلكيشن مش داخلين في العد ولا في الخصم.`;
     const marks = $("#meterMarks");
     if (marks) marks.innerHTML = tiers.map((t) => `<span style="inset-inline-start:${(t.min / tN.min) * 100}%"><i></i>${num(t.min)}</span>`).join("");
 
