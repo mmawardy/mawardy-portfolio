@@ -12,8 +12,8 @@
 
   const STRINGS = {
     ar: {
-      topRole: "مونتاج · موشن جرافيك · تطوير رقمي",
-      eyebrow: "مونتير · مصمم موشن جرافيك · مطوّر برمجيات",
+      topRole: "مونتاج · موشن جرافيك · جرافيك ديزاين · تطوير رقمي",
+      eyebrow: "مونتير · مصمم موشن وجرافيك · مطوّر برمجيات",
       title: "المواردي",
       hello: "مرحبًا، أنا",
       name: "محمد المواردي",
@@ -23,13 +23,16 @@
       portraitTag: "محمد المواردي",
       aboutKicker: "عني",
       aboutTitle: "الخلفية والفلسفة",
-      about1: "أجمع بين المونتاج والموشن جرافيك والبرمجة، لأقدّم المشروع كاملًا من الفكرة إلى النتيجة.",
+      about1: "أجمع بين المونتاج والموشن جرافيك والجرافيك ديزاين والبرمجة، لأقدّم المشروع كاملًا من الفكرة إلى النتيجة.",
       about2: "أنشر الألعاب والتطبيقات عبر MAWARDY Studio على Google Play، ومنها لعبة تجاوزت 100 ألف تنزيل. طوّرت مواقع لأطباء ومصممين، وأنتجت إعلانات وريلز لقطاعات العقارات والصحة والأغذية والرياضة والسفر والتسويق، لتحصل على الإعلان والمنتج الرقمي من مصدر واحد.",
       videoKicker: "01 / القسم الأول", videoTitle: "مونتاج الفيديو",
       videoSub: `${VIDEO_COUNT} فيديو في ${GROUP_COUNT} مجموعة، تشمل الحملات والإعلانات والريلز. اختر مجموعة لمشاهدة الأعمال.`,
-      webKicker: "02 / القسم الثاني", webTitle: "برمجة المواقع",
+      designKicker: "02 / القسم الثاني", designTitle: "الجرافيك والهوية البصرية",
+      designSub: "لوجوهات وهويات بصرية كاملة: فكرة اللوجو، ودليل الاستخدام، والموك أبس، وأنيميشن اللوجو. اضغط على أي مشروع لمشاهدته.",
+      pagesWord: "صفحة", viewBehance: "شوف المشروع على Behance",
+      webKicker: "03 / القسم الثالث", webTitle: "برمجة المواقع",
       webSub: "مواقع منشورة لأطباء ومصممين ومنصات رقمية. اضغط على أي موقع لزيارته.",
-      appsKicker: "03 / القسم الثالث", appsTitle: "تطبيقات وألعاب",
+      appsKicker: "04 / القسم الرابع", appsTitle: "تطبيقات وألعاب",
       appsSub: "تطبيقات وألعاب منشورة على Google Play عبر MAWARDY Studio.",
       videosWord: "فيديو", visitPlay: "عرض على Google Play",
       winsKicker: "الإنجازات", winsTitle: "إنجازات بالأرقام",
@@ -37,12 +40,12 @@
       contactTitle: "لنصنع عملًا استثنائيًا.",
       contactSub: "لديك فيديو أو موقع أو تطبيق؟ راسلني عبر واتساب لنبدأ.",
       whatsapp: "راسلني عبر واتساب",
-      navHome: "الرئيسية", navVideo: "فيديو", navWeb: "مواقع", navApps: "تطبيقات", navContact: "تواصل",
+      navHome: "الرئيسية", navVideo: "فيديو", navDesign: "جرافيك", navWeb: "مواقع", navApps: "تطبيقات", navContact: "تواصل",
       lang: "EN",
     },
     en: {
-      topRole: "Video · Motion · Development",
-      eyebrow: "VIDEO EDITOR · MOTION DESIGNER · DEVELOPER",
+      topRole: "Video · Motion · Graphic Design · Development",
+      eyebrow: "VIDEO EDITOR · MOTION & GRAPHIC DESIGNER · DEVELOPER",
       title: "Mawardy",
       hello: "Hello, I'm",
       name: "Mohamed Almawardy",
@@ -52,13 +55,16 @@
       portraitTag: "Mohamed Almawardy",
       aboutKicker: "ABOUT",
       aboutTitle: "Background & Philosophy",
-      about1: "I bring video editing, motion graphics and software development together to deliver complete projects, from concept to launch.",
+      about1: "I bring video editing, motion graphics, graphic design and software development together to deliver complete projects, from concept to launch.",
       about2: "Through MAWARDY Studio, I publish apps and games on Google Play, including a game with more than 100,000 downloads. I have built websites for doctors and designers, and produced ads and reels for real estate, healthcare, food, sports, travel and marketing, so you get the campaign and the digital product from one source.",
       videoKicker: "01 / FIRST SECTION", videoTitle: "Video Editing",
       videoSub: `${VIDEO_COUNT} videos across ${GROUP_COUNT} collections of campaigns, ads and reels. Choose a collection to watch.`,
-      webKicker: "02 / SECOND SECTION", webTitle: "Web Development",
+      designKicker: "02 / SECOND SECTION", designTitle: "Graphic Design & Branding",
+      designSub: "Logos and complete brand identities: the logo idea, usage guidelines, mockups and logo animation. Select a project to view it.",
+      pagesWord: "pages", viewBehance: "View on Behance",
+      webKicker: "03 / THIRD SECTION", webTitle: "Web Development",
       webSub: "Published websites for doctors, designers and digital platforms. Select a site to visit.",
-      appsKicker: "03 / THIRD SECTION", appsTitle: "Apps & Games",
+      appsKicker: "04 / FOURTH SECTION", appsTitle: "Apps & Games",
       appsSub: "Apps and games published on Google Play as MAWARDY Studio.",
       videosWord: "videos", visitPlay: "View on Google Play",
       winsKicker: "RESULTS", winsTitle: "Results In Numbers",
@@ -66,32 +72,34 @@
       contactTitle: "Let's create something exceptional.",
       contactSub: "Have a video, website or app in mind? Message me on WhatsApp to get started.",
       whatsapp: "Message me on WhatsApp",
-      navHome: "Home", navVideo: "Video", navWeb: "Web", navApps: "Apps", navContact: "Contact",
+      navHome: "Home", navVideo: "Video", navDesign: "Design", navWeb: "Web", navApps: "Apps", navContact: "Contact",
       lang: "عربي",
     },
   };
 
   const ROLES = {
-    ar: ["مونتير فيديو", "مصمم موشن جرافيك", "مطوّر مواقع", "مطوّر تطبيقات وألعاب"],
-    en: ["Video Editor", "Motion Designer", "Web Developer", "App & Game Developer"],
+    ar: ["مونتير فيديو", "مصمم موشن جرافيك", "جرافيك ديزاينر", "مطوّر مواقع", "مطوّر تطبيقات وألعاب"],
+    en: ["Video Editor", "Motion Designer", "Graphic Designer", "Web Developer", "App & Game Developer"],
   };
 
   const MATRIX = {
     ar: [
       ["مونتاج الفيديو", ["إعلانات", "ريلز ومحتوى قصير", "فيديوهات طويلة"]],
       ["موشن جرافيك", ["إعلانات موشن", "تحريك اللوجو", "عناوين ونصوص متحركة"]],
+      ["جرافيك ديزاين", ["تصميم لوجوهات", "هوية بصرية كاملة", "تصميمات سوشيال ميديا"]],
       ["برمجة المواقع", ["مواقع شخصية", "صفحات هبوط", "مواقع للشركات"]],
       ["تطبيقات وألعاب", ["تطبيقات أندرويد", "تطبيقات آيفون", "ألعاب موبايل"]],
     ],
     en: [
       ["Video Editing", ["Ads", "Reels and short content", "Long-form video"]],
       ["Motion Graphics", ["Motion ads", "Logo animation", "Animated titles and type"]],
+      ["Graphic Design", ["Logo design", "Full brand identity", "Social media design"]],
       ["Web Development", ["Personal websites", "Landing pages", "Business websites"]],
       ["Apps & Games", ["Android apps", "iPhone apps", "Mobile games"]],
     ],
   };
 
-  const MARQUEE_WORDS = ["Video Editing", "Motion Graphics", "Web Development", "App Development", "Game Development"];
+  const MARQUEE_WORDS = ["Video Editing", "Motion Graphics", "Graphic Design", "Branding", "Web Development", "App Development", "Game Development"];
 
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -195,6 +203,45 @@
     return card;
   };
 
+  const buildDesign = (project) => {
+    const card = el("button", "site-card design-card reveal-card");
+    card.type = "button";
+    card.setAttribute("aria-label", project.name[lang]);
+    const frame = el("div", "browser");
+    const view = el("div", "browser-view");
+    view.append(image(project.cover, project.name[lang]));
+    frame.append(view);
+    const meta = el("div", "site-meta");
+    const text = el("div");
+    const tags = el("div", "design-tags");
+    tags.append(...project.tags.map((tag) => el("span", "", tag)));
+    text.append(el("p", "site-name", project.name[lang]), el("p", "site-kind", project.kind[lang]), tags);
+    meta.append(text, el("span", "site-arrow", "↗"));
+    card.append(frame, meta);
+    card.addEventListener("click", () => openDesign(project));
+    return card;
+  };
+
+  const openDesign = (project) => {
+    $("#collectionTitle").textContent = project.name[lang];
+    $("#collectionDesc").textContent = project.desc[lang];
+    $("#collectionCount").textContent = `${project.pages.length} ${t("pagesWord")}`;
+    const pages = project.pages.map((src, i) => {
+      const link = externalLink(src, "design-page");
+      link.append(image(src, `${project.name[lang]} ${i + 1}`));
+      return link;
+    });
+    const more = externalLink(project.url, "btn btn-line design-behance");
+    more.textContent = t("viewBehance");
+    const items = [...pages];
+    if (project.video) items.push(buildVideoItem(project.video));
+    $("#collectionGrid").replaceChildren(...items, more);
+    $("#collectionGrid").classList.add("is-design");
+    collection.showModal();
+    collection.scrollTop = 0;
+    document.body.classList.add("is-locked");
+  };
+
   const ARROW_SVG = '<svg viewBox="0 0 70 34" fill="none" aria-hidden="true"><path d="M2 31C24 32 50 24 64 5M64 5l-13 3M64 5l1 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const WALL_TEXT = "VIDEO EDITING ".repeat(9);
 
@@ -279,6 +326,7 @@
     $("#collectionTitle").textContent = group.title[lang];
     $("#collectionDesc").textContent = group.desc[lang];
     $("#collectionCount").textContent = `${group.items.length} ${t("videosWord")}`;
+    $("#collectionGrid").classList.remove("is-design");
     $("#collectionGrid").replaceChildren(...group.items.map(buildVideoItem));
     collection.showModal();
     collection.scrollTop = 0;
@@ -310,6 +358,7 @@
   const renderWork = () => {
     $("#appsList").replaceChildren(...SITE.apps.map(buildApp));
     $("#sitesList").replaceChildren(...SITE.sites.map(buildSite));
+    $("#designList").replaceChildren(...(SITE.designs || []).map(buildDesign));
     $("#folderGrid").replaceChildren(...SITE.videoGroups.map(buildFolderCard));
     $("#stats").replaceChildren(...SITE.stats.map(buildStat));
     renderHeroFacts();

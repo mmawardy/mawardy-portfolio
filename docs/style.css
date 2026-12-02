@@ -191,6 +191,18 @@ a.btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
 .cream .browser { background: #F0C9A4; }
 .cream .btn-line:hover { background: var(--burgundy); color: var(--sand); }
 .dept .sites, .dept .apps { margin-top: 44px; }
+.cream .badge { background: var(--burgundy); color: var(--cream); }
+.design-card { width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+.design-card .browser-view { aspect-ratio: 16 / 9; }
+.design-card:hover .browser-view img { transform: scale(1.04); }
+.design-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; direction: ltr; }
+html[dir="rtl"] .design-tags { justify-content: flex-end; }
+.design-tags span { padding: 2px 10px; border: 1px solid var(--line); font: 600 12px "Montserrat", sans-serif; }
+#collectionGrid.is-design { grid-template-columns: repeat(2, 1fr); }
+.design-page { display: block; overflow: hidden; border: 1px solid var(--line); }
+.design-page img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.design-page:hover img { transform: scale(1.03); }
+.design-behance { grid-column: 1 / -1; justify-self: center; margin-top: 10px; }
 .kicker { font-family: "Anton", "Cairo", sans-serif; font-weight: 400; font-size: 16px; font-weight: 700; letter-spacing: .16em; margin-bottom: 10px; opacity: .75; }
 html[lang="ar"] .kicker { letter-spacing: 0; font-size: 15px; }
 .heading, .contact-title {
@@ -339,7 +351,7 @@ html[dir="rtl"] .app-name { text-align: right; }
 html[dir="rtl"] .site-arrow { transform: scaleX(-1); }
 
 /* Matrix */
-.matrix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: clamp(48px, 7vw, 88px); border-top: 2px solid var(--burgundy); }
+.matrix { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: clamp(48px, 7vw, 88px); border-top: 2px solid var(--burgundy); }
 .matrix-item { padding: 22px 20px 26px; border-inline-end: 1px solid rgba(94, 11, 32, .25); }
 .matrix-item:last-child { border-inline-end: 0; }
 .matrix-num { font: 400 15px "Anton", sans-serif; opacity: .6; }
