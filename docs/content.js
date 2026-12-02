@@ -244,9 +244,15 @@ window.SITE = {
     },
     {
       title: { ar: "فيميل جيم", en: "Female Gym" },
-      desc: { ar: "ريلز تمارين لكوتشات البنات: هوك يشد، أسماء التمارين بالإنجليزي، كابشن كلمة بكلمة، وعلامة حمرا متتبَّعة فريم بفريم على العضلة اللي شغالة، بألوان الأبيض والأصفر.", en: "Workout reels for female coaches: a scroll-stopping hook, English exercise names, word-by-word captions and a red mark tracked frame by frame on the working muscle, in a white and yellow look." },
+      desc: { ar: "ريلز تمارين لكوتشات البنات: هوك يشد، أسماء التمارين بالإنجليزي، كابشن كلمة بكلمة، وعلامة حمرا متتبَّعة فريم بفريم على العضلة اللي شغالة، بألوان الأبيض والأصفر. ومعاها لوجو وهوية بصرية كاملة للكوتش نانسي المصري.", en: "Workout reels for female coaches: a scroll-stopping hook, English exercise names, word-by-word captions and a red mark tracked frame by frame on the working muscle, in a white and yellow look. Plus a full logo and brand identity for coach Nancy Elmasry." },
       items: [
         { title: { ar: "بوش داي — اليوم الأول", en: "Push Day — Day 1" }, topic: "FITNESS", video: `${VIDEO_BASE}femalegym-push-day.mp4`, poster: "assets/posters/femalegym-push-day.jpg" },
+        { title: { ar: "فول بادي — ٥ تمارين لجسم متناسق", en: "Full Body — 5 Moves" }, topic: "FITNESS", video: `${VIDEO_BASE}femalegym-full-body.mp4`, poster: "assets/posters/femalegym-full-body.jpg" },
+        { title: { ar: "ليج داي — الرجل والأرداف", en: "Leg Day — Legs & Glutes" }, topic: "FITNESS", video: `${VIDEO_BASE}femalegym-leg-day.mp4`, poster: "assets/posters/femalegym-leg-day.jpg" },
+        { title: { ar: "أبر بادي — دراع مشدود", en: "Upper Body — Toned Arms" }, topic: "FITNESS", video: `${VIDEO_BASE}femalegym-upper-body.mp4`, poster: "assets/posters/femalegym-upper-body.jpg" },
+        { title: { ar: "كور داي — بطن أقوى", en: "Core Day — Stronger Core" }, topic: "FITNESS", video: `${VIDEO_BASE}femalegym-core-day.mp4`, poster: "assets/posters/femalegym-core-day.jpg" },
+        { title: { ar: "باك داي — ضهر مشدود", en: "Back Day — Strong Back" }, topic: "FITNESS", video: `${VIDEO_BASE}femalegym-back-day.mp4`, poster: "assets/posters/femalegym-back-day.jpg" },
+        { title: { ar: "نانسي المصري — أنيميشن اللوجو", en: "Nancy Elmasry — Logo Animation" }, topic: "BRANDING", video: `${VIDEO_BASE}femalegym-nancy-logo.mp4`, poster: "assets/posters/femalegym-nancy-logo.jpg" },
       ],
     },
     {
