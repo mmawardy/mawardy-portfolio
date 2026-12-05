@@ -255,7 +255,7 @@
     card.type = "button";
     card.setAttribute("aria-label", group.client[lang]);
     const frame = el("div", "post-frame");
-    frame.append(...group.carousels.slice(0, 5).map((post) => image(post.slides[0], post.title[lang])));
+    frame.append(image(group.cover, group.client[lang]));
     const meta = el("div", "post-meta");
     const text = el("div");
     text.append(el("p", "post-title", group.client[lang]), el("p", "post-client", group.kind[lang]));

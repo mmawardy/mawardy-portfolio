@@ -140,6 +140,19 @@ window.SITE = {
   // Graphic Design & Branding section: each project opens its pages (and logo animation) in a gallery.
   designs: [
     {
+      name: { ar: "ناشي للتصميم الداخلي", en: "Nashy Interior" },
+      kind: { ar: "هوية بصرية كاملة وريل إعلاني لاستوديو تصميم داخلي", en: "Full brand identity and ad reel for an interior design studio" },
+      desc: {
+        ar: "لوجو مبني على حرف النون: بقلبه بيبقى قوس باب ونقطته نجفة متعلقة، يعني الاسم والمساحة والنور في علامة واحدة. معاه نظام استخدام وألوان وخطوط وإطار القوس للصور وباترن وتطبيقات وريل إعلاني ٣٩ ثانية.",
+        en: "A mark built on the Arabic letter Noon: flipped, its bowl becomes a doorway arch and its dot a pendant light — the name, the space and the light in one. With logo system, colour, type, arch photo frame, pattern, applications and a 39-second ad reel.",
+      },
+      tags: ["Logo", "Brand Identity", "Applications", "Ad Reel"],
+      cover: "assets/design/nashy/p01.jpg",
+      pages: Array.from({ length: 23 }, (_, i) => `assets/design/nashy/p${String(i + 1).padStart(2, "0")}.jpg`),
+      video: { title: { ar: "الريل الإعلاني: المهم التصميم", en: "Ad Reel: Design Comes First" }, topic: "BRANDING", video: `${VIDEO_BASE}nashy-ad-reel.mp4`, poster: "assets/posters/nashy-ad-reel.jpg" },
+      url: "https://www.behance.net/mohamedalmawar",
+    },
+    {
       name: { ar: "نانسي المصري", en: "Nancy Elmasry" },
       kind: { ar: "لوجو وهوية بصرية كاملة لكوتش فيتنس", en: "Logo and full brand identity for a fitness coach" },
       desc: {
