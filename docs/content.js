@@ -81,6 +81,13 @@ window.SITE = {
 
   sites: [
     {
+      name: { ar: "أوبليسك", en: "Obelisk Agency" },
+      kind: { ar: "موقع وكالة ماركتنج بباقات وحاسبة أسعار", en: "Marketing agency site with packages and a price builder" },
+      image: "assets/shots/obelisk.jpg",
+      domain: "obelisk-agency.online",
+      url: "https://obelisk-agency.online",
+    },
+    {
       name: { ar: "د. فتحي المواردي", en: "Dr. Fathy Almawardy" },
       kind: { ar: "موقع عيادة جلدية مع حجز", en: "Dermatology clinic site with booking" },
       image: "assets/shots/drfathyalmawardy.jpg",
@@ -298,6 +305,25 @@ window.SITE = {
         { title: { ar: "السبورة والأنيميشن في الشرح", en: "Whiteboard Animation For Teachers" }, topic: "TIPS", video: `${VIDEO_BASE}mawardy-t-board.mp4`, poster: "assets/posters/mawardy-t-board.jpg" },
         { title: { ar: "سلسلة فيديوهات الامتحانات", en: "Exam Season Video Series" }, topic: "TIPS", video: `${VIDEO_BASE}mawardy-t-exam.mp4`, poster: "assets/posters/mawardy-t-exam.jpg" },
         { title: { ar: "ابني اسمك كمدرس", en: "Build Your Name As A Teacher" }, topic: "TIPS", video: `${VIDEO_BASE}mawardy-t-brand.mp4`, poster: "assets/posters/mawardy-t-brand.jpg" },
+      ],
+    },
+    {
+      title: { ar: "أوبليسك", en: "Obelisk Agency" },
+      desc: { ar: "ريل إطلاق الهوية الجديدة لوكالة أوبليسك، وسلسلة تريكات ماركتنج بموشن جرافيك وصوتي، بألوان العنابي والبرتقالي والرموز الفرعونية.", en: "The new-identity launch reel for Obelisk Agency and a marketing-tips series in motion graphics with my voiceover, in burgundy, orange and Egyptian motifs." },
+      items: [
+        { title: { ar: "هويتنا الجديدة وصلت", en: "Obelisk: New Identity Reveal" }, topic: "BRANDING", video: `${VIDEO_BASE}obelisk-new-identity.mp4`, poster: "assets/posters/obelisk-new-identity.jpg" },
+        { title: { ar: "٣ تريكات عشان إعلانك يبيع", en: "3 Tricks To Make Your Ads Sell" }, topic: "MARKETING", video: `${VIDEO_BASE}obelisk-tips-ads.mp4`, poster: "assets/posters/obelisk-tips-ads.jpg" },
+        { title: { ar: "٤ غلطات بتخسّرك متابعين", en: "4 Mistakes Costing You Followers" }, topic: "MARKETING", video: `${VIDEO_BASE}obelisk-tips-02-instagram-mistakes.mp4`, poster: "assets/posters/obelisk-tips-02-instagram-mistakes.jpg" },
+        { title: { ar: "إزاي تكتب كابشن يبيع", en: "How To Write A Caption That Sells" }, topic: "MARKETING", video: `${VIDEO_BASE}obelisk-tips-03-caption-that-sells.mp4`, poster: "assets/posters/obelisk-tips-03-caption-that-sells.jpg" },
+        { title: { ar: "٣ أنواع محتوى كل أسبوع", en: "3 Types Of Content Every Week" }, topic: "MARKETING", video: `${VIDEO_BASE}obelisk-tips-04-weekly-content-mix.mp4`, poster: "assets/posters/obelisk-tips-04-weekly-content-mix.jpg" },
+        { title: { ar: "سر الهوية اللي بتتفتكر", en: "The Secret Of A Memorable Identity" }, topic: "BRANDING", video: `${VIDEO_BASE}obelisk-tips-05-memorable-identity.mp4`, poster: "assets/posters/obelisk-tips-05-memorable-identity.jpg" },
+        { title: { ar: "ريل يجيب عملاء في ٣٠ ثانية", en: "A 30-Second Reel That Brings Clients" }, topic: "MARKETING", video: `${VIDEO_BASE}obelisk-tips-06-reels-that-sell.mp4`, poster: "assets/posters/obelisk-tips-06-reels-that-sell.jpg" },
+        { title: { ar: "اللوجو مش هو البراند", en: "Your Logo Isn't Your Brand" }, topic: "BRANDING", video: `${VIDEO_BASE}obelisk-tips-07-logo-is-not-brand.mp4`, poster: "assets/posters/obelisk-tips-07-logo-is-not-brand.jpg" },
+        { title: { ar: "عروض تبيع من غير ما تحرق سعرك", en: "Offers That Sell Without Cutting Prices" }, topic: "MARKETING", video: `${VIDEO_BASE}obelisk-tips-08-smart-offers.mp4`, poster: "assets/posters/obelisk-tips-08-smart-offers.jpg" },
+        { title: { ar: "آراء العملاء اللي بتبيع", en: "Testimonials That Sell" }, topic: "MARKETING", video: `${VIDEO_BASE}obelisk-tips-09-testimonials-that-sell.mp4`, poster: "assets/posters/obelisk-tips-09-testimonials-that-sell.jpg" },
+        { title: { ar: "قبل ما تدفع جنيه في إعلان", en: "Before You Spend On Ads" }, topic: "ADS", video: `${VIDEO_BASE}obelisk-tips-10-before-paid-ads.mp4`, poster: "assets/posters/obelisk-tips-10-before-paid-ads.jpg" },
+        { title: { ar: "السوشيال لوحدها مش كفاية", en: "Social Media Alone Isn't Enough" }, topic: "MARKETING", video: `${VIDEO_BASE}obelisk-tips-11-sales-funnel.mp4`, poster: "assets/posters/obelisk-tips-11-sales-funnel.jpg" },
+        { title: { ar: "تنزل إمتى وكام مرة؟", en: "When And How Often To Post" }, topic: "MARKETING", video: `${VIDEO_BASE}obelisk-tips-12-posting-schedule.mp4`, poster: "assets/posters/obelisk-tips-12-posting-schedule.jpg" },
       ],
     },
     {
