@@ -117,7 +117,7 @@ window.SITE = {
       kind: { ar: "بوستات كاروسيل إنستجرام لكوتش فيتنس للبنات", en: "Instagram carousels for a women's fitness coach" },
       desc: { ar: "كل بوست بيبدأ بهوك على الغلاف، ومعلومة بتكسر خرافة في كل شريحة، ودعوة للرسايل في الآخر، بهوية الأصفر والأسود.", en: "Each post opens with a hook on the cover, one myth-busting point per slide and a DM call to action, in the yellow and black identity." },
       cover: "assets/posts/nancy/weights/01.jpg",
-      url: "",
+      url: "https://www.behance.net/gallery/259521241/Nancy-Elmasry-Instagram-Carousels",
       carousels: [
         { title: { ar: "وزنك ثابت؟ الميزان مش بيقول الحكاية كلها", en: "Stuck On The Scale?" }, slides: nancySlides("plateau") },
         { title: { ar: "الأوزان هتخليكي ضخمة؟", en: "Will Weights Make You Bulky?" }, slides: nancySlides("weights") },
