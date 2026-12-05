@@ -447,3 +447,16 @@ html[dir="rtl"] .dock-lang { border-radius: 999px 0 0 999px; }
   .marquee-track, .dot, .hero-wall-track, .tv-signal, .tv-noise, .tv-roll { animation: none; }
   .btn:hover { transform: none; }
 }
+
+/* Social Media Posts section */
+.posts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 26px); }
+.post-card { width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+.post-frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line); }
+.post-frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.post-card:hover .post-frame img { transform: scale(1.04); }
+.post-count { position: absolute; top: 10px; left: 10px; padding: 3px 9px; background: rgba(0, 0, 0, .6); color: #fff; font: 600 12px "Montserrat", sans-serif; border-radius: 99px; direction: ltr; }
+.post-meta { padding-top: 12px; }
+.post-client { font: 600 12px "Montserrat", "IBM Plex Sans Arabic", sans-serif; opacity: .7; letter-spacing: .04em; }
+.post-title { margin-top: 4px; font: 700 clamp(15px, 1.3vw, 18px)/1.4 "Alexandria", sans-serif; }
+#collectionGrid.is-posts { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .posts-grid, #collectionGrid.is-posts { grid-template-columns: repeat(2, 1fr); } }

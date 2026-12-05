@@ -1,5 +1,10 @@
 // All editable site data lives here: contact details, photo, stats and projects.
 // Videos live in the repository but outside the published folder, which keeps deployments small.
+const NANCY_POST = {
+  client: { ar: "كوتش نانسي المصري", en: "Coach Nancy Elmasry" },
+  desc: { ar: "كاروسيل إنستجرام لكوتش فيتنس للبنات: هوك على الغلاف، معلومة بتكسر خرافة في كل شريحة، ودعوة للرسايل في الآخر، بهوية الأصفر والأسود.", en: "An Instagram carousel for a women's fitness coach: a hook on the cover, one myth-busting point per slide and a DM call to action, in the yellow and black identity." },
+  url: "",
+};
 const VIDEO_BASE = "https://raw.githubusercontent.com/mmawardy/mawardy-portfolio/main/assets/video/";
 
 window.SITE = {
@@ -107,6 +112,24 @@ window.SITE = {
       domain: "mawardy.online",
       url: "https://mawardy.online",
     },
+  ],
+
+  // Social Media Posts section: each carousel is one card; clicking opens its slides.
+  posts: [
+    { slug: "plateau", title: { ar: "وزنك ثابت؟ الميزان مش بيقول الحكاية كلها", en: "Stuck On The Scale?" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/plateau/${String(i + 1).padStart(2, "0")}.jpg`) },
+    { slug: "weights", title: { ar: "الأوزان هتخليكي ضخمة؟", en: "Will Weights Make You Bulky?" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/weights/${String(i + 1).padStart(2, "0")}.jpg`) },
+    { slug: "protein", title: { ar: "بتاكلي بروتين كفاية؟", en: "Are You Eating Enough Protein?" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/protein/${String(i + 1).padStart(2, "0")}.jpg`) },
+    { slug: "belly", title: { ar: "الكرش مش بيروح؟", en: "Why Belly Fat Won't Budge" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/belly/${String(i + 1).padStart(2, "0")}.jpg`) },
+    { slug: "mistakes", title: { ar: "٥ غلطات بتبوّظ تعبك", en: "5 Mistakes Ruining Your Progress" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/mistakes/${String(i + 1).padStart(2, "0")}.jpg`) },
+    { slug: "sleep", title: { ar: "النوم بيخسّس؟", en: "Can Sleep Help You Lose Weight?" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/sleep/${String(i + 1).padStart(2, "0")}.jpg`) },
+    { slug: "home-workout", title: { ar: "تمرين البيت مش جايب نتيجة؟", en: "Home Workouts Not Working?" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/home-workout/${String(i + 1).padStart(2, "0")}.jpg`) },
+    { slug: "water", title: { ar: "بتشربي مية كفاية؟", en: "Are You Drinking Enough Water?" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/water/${String(i + 1).padStart(2, "0")}.jpg`) },
+    { slug: "period", title: { ar: "أتمرن وأنا في الدورة؟", en: "Training On Your Period" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/period/${String(i + 1).padStart(2, "0")}.jpg`) },
+    { slug: "pre-post", title: { ar: "آكل إيه قبل وبعد التمرين؟", en: "Eating Around Your Workout" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/pre-post/${String(i + 1).padStart(2, "0")}.jpg`) },
+    { slug: "steps", title: { ar: "خطواتك بتخسّسك؟", en: "Do Your Steps Burn Fat?" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/steps/${String(i + 1).padStart(2, "0")}.jpg`) },
+    { slug: "glutes", title: { ar: "الأرداف مش بتتغيّر؟", en: "Glutes Not Changing?" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/glutes/${String(i + 1).padStart(2, "0")}.jpg`) },
+    { slug: "sweets", title: { ar: "الحلويات ممنوعة؟", en: "Are Sweets Off Limits?" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/sweets/${String(i + 1).padStart(2, "0")}.jpg`) },
+    { slug: "new-year", title: { ar: "٢٠٢٧ سنتك انتي", en: "Make 2027 Your Year" }, ...NANCY_POST, slides: Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/new-year/${String(i + 1).padStart(2, "0")}.jpg`) },
   ],
 
   // Graphic Design & Branding section: each project opens its pages (and logo animation) in a gallery.
@@ -269,6 +292,7 @@ window.SITE = {
         { title: { ar: "أبر بادي — دراع مشدود", en: "Upper Body — Toned Arms" }, topic: "FITNESS", video: `${VIDEO_BASE}femalegym-upper-body.mp4`, poster: "assets/posters/femalegym-upper-body.jpg" },
         { title: { ar: "كور داي — بطن أقوى", en: "Core Day — Stronger Core" }, topic: "FITNESS", video: `${VIDEO_BASE}femalegym-core-day.mp4`, poster: "assets/posters/femalegym-core-day.jpg" },
         { title: { ar: "باك داي — ضهر مشدود", en: "Back Day — Strong Back" }, topic: "FITNESS", video: `${VIDEO_BASE}femalegym-back-day.mp4`, poster: "assets/posters/femalegym-back-day.jpg" },
+        { title: { ar: "التمرين مش بس للتخسيس", en: "Training Is Not Just For Weight Loss" }, topic: "FITNESS", video: `${VIDEO_BASE}femalegym-not-just.mp4`, poster: "assets/posters/femalegym-not-just.jpg" },
       ],
     },
     {

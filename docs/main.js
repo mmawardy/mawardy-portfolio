@@ -7,6 +7,7 @@
 
   const VIDEO_COUNT = SITE.videoGroups.reduce((sum, group) => sum + group.items.length, 0);
   const GROUP_COUNT = SITE.videoGroups.length;
+  const POST_COUNT = (SITE.posts || []).length;
   const videoStat = SITE.stats.find(stat => stat.label.en === "videos in this portfolio");
   if (videoStat) videoStat.value = VIDEO_COUNT;
 
@@ -30,9 +31,12 @@
       designKicker: "02 / القسم الثاني", designTitle: "الجرافيك والهوية البصرية",
       designSub: "لوجوهات وهويات بصرية كاملة: فكرة اللوجو، ودليل الاستخدام، والموك أبس، وأنيميشن اللوجو. اضغط على أي مشروع لمشاهدته.",
       pagesWord: "صفحة", viewBehance: "شوف المشروع على Behance",
-      webKicker: "03 / القسم الثالث", webTitle: "برمجة المواقع",
+      postsKicker: "03 / القسم الثالث", postsTitle: "بوستات السوشيال ميديا",
+      postsSub: `${POST_COUNT} بوست كاروسيل لإنستجرام وفيسبوك: محتوى مكتوب بيشد ويخلّي الناس تسحب لآخر شريحة، وتصميم بهوية البراند. اضغط على أي بوست لتصفّح شرايحه.`,
+      slidesWord: "شريحة",
+      webKicker: "04 / القسم الرابع", webTitle: "برمجة المواقع",
       webSub: "مواقع منشورة لأطباء ومصممين ومنصات رقمية. اضغط على أي موقع لزيارته.",
-      appsKicker: "04 / القسم الرابع", appsTitle: "تطبيقات وألعاب",
+      appsKicker: "05 / القسم الخامس", appsTitle: "تطبيقات وألعاب",
       appsSub: "تطبيقات وألعاب منشورة على Google Play عبر MAWARDY Studio.",
       videosWord: "فيديو", visitPlay: "عرض على Google Play",
       winsKicker: "الإنجازات", winsTitle: "إنجازات بالأرقام",
@@ -40,7 +44,7 @@
       contactTitle: "لنصنع عملًا استثنائيًا.",
       contactSub: "لديك فيديو أو موقع أو تطبيق؟ راسلني عبر واتساب لنبدأ.",
       whatsapp: "راسلني عبر واتساب",
-      navHome: "الرئيسية", navVideo: "فيديو", navDesign: "جرافيك", navWeb: "مواقع", navApps: "تطبيقات", navContact: "تواصل",
+      navHome: "الرئيسية", navVideo: "فيديو", navDesign: "جرافيك", navPosts: "بوستات", navWeb: "مواقع", navApps: "تطبيقات", navContact: "تواصل",
       lang: "EN",
     },
     en: {
@@ -62,9 +66,12 @@
       designKicker: "02 / SECOND SECTION", designTitle: "Graphic Design & Branding",
       designSub: "Logos and complete brand identities: the logo idea, usage guidelines, mockups and logo animation. Select a project to view it.",
       pagesWord: "pages", viewBehance: "View on Behance",
-      webKicker: "03 / THIRD SECTION", webTitle: "Web Development",
+      postsKicker: "03 / THIRD SECTION", postsTitle: "Social Media Posts",
+      postsSub: `${POST_COUNT} carousel posts for Instagram and Facebook: copy that keeps people swiping to the last slide, designed in the brand's identity. Select a post to browse its slides.`,
+      slidesWord: "slides",
+      webKicker: "04 / FOURTH SECTION", webTitle: "Web Development",
       webSub: "Published websites for doctors, designers and digital platforms. Select a site to visit.",
-      appsKicker: "04 / FOURTH SECTION", appsTitle: "Apps & Games",
+      appsKicker: "05 / FIFTH SECTION", appsTitle: "Apps & Games",
       appsSub: "Apps and games published on Google Play as MAWARDY Studio.",
       videosWord: "videos", visitPlay: "View on Google Play",
       winsKicker: "RESULTS", winsTitle: "Results In Numbers",
@@ -72,7 +79,7 @@
       contactTitle: "Let's create something exceptional.",
       contactSub: "Have a video, website or app in mind? Message me on WhatsApp to get started.",
       whatsapp: "Message me on WhatsApp",
-      navHome: "Home", navVideo: "Video", navDesign: "Design", navWeb: "Web", navApps: "Apps", navContact: "Contact",
+      navHome: "Home", navVideo: "Video", navDesign: "Design", navPosts: "Posts", navWeb: "Web", navApps: "Apps", navContact: "Contact",
       lang: "عربي",
     },
   };
@@ -236,7 +243,44 @@
     const items = [...pages];
     if (project.video) items.push(buildVideoItem(project.video));
     $("#collectionGrid").replaceChildren(...items, more);
+    $("#collectionGrid").classList.remove("is-posts");
     $("#collectionGrid").classList.add("is-design");
+    collection.showModal();
+    collection.scrollTop = 0;
+    document.body.classList.add("is-locked");
+  };
+
+  const buildPost = (post) => {
+    const card = el("button", "post-card reveal-card");
+    card.type = "button";
+    card.setAttribute("aria-label", post.title[lang]);
+    const frame = el("div", "post-frame");
+    frame.append(image(post.slides[0], post.title[lang]), el("span", "post-count", `1/${post.slides.length}`));
+    const meta = el("div", "post-meta");
+    meta.append(el("p", "post-client", post.client[lang]), el("p", "post-title", post.title[lang]));
+    card.append(frame, meta);
+    card.addEventListener("click", () => openPost(post));
+    return card;
+  };
+
+  const openPost = (post) => {
+    $("#collectionTitle").textContent = post.title[lang];
+    $("#collectionDesc").textContent = `${post.client[lang]} — ${post.desc[lang]}`;
+    $("#collectionCount").textContent = `${post.slides.length} ${t("slidesWord")}`;
+    const slides = post.slides.map((src, i) => {
+      const link = externalLink(src, "design-page post-slide");
+      link.append(image(src, `${post.title[lang]} ${i + 1}`));
+      return link;
+    });
+    const items = [...slides];
+    if (post.url) {
+      const more = externalLink(post.url, "btn btn-line design-behance");
+      more.textContent = t("viewBehance");
+      items.push(more);
+    }
+    $("#collectionGrid").replaceChildren(...items);
+    $("#collectionGrid").classList.remove("is-design");
+    $("#collectionGrid").classList.add("is-posts");
     collection.showModal();
     collection.scrollTop = 0;
     document.body.classList.add("is-locked");
@@ -326,7 +370,7 @@
     $("#collectionTitle").textContent = group.title[lang];
     $("#collectionDesc").textContent = group.desc[lang];
     $("#collectionCount").textContent = `${group.items.length} ${t("videosWord")}`;
-    $("#collectionGrid").classList.remove("is-design");
+    $("#collectionGrid").classList.remove("is-design", "is-posts");
     $("#collectionGrid").replaceChildren(...group.items.map(buildVideoItem));
     collection.showModal();
     collection.scrollTop = 0;
@@ -359,6 +403,7 @@
     $("#appsList").replaceChildren(...SITE.apps.map(buildApp));
     $("#sitesList").replaceChildren(...SITE.sites.map(buildSite));
     $("#designList").replaceChildren(...(SITE.designs || []).map(buildDesign));
+    $("#postsList").replaceChildren(...(SITE.posts || []).map(buildPost));
     $("#folderGrid").replaceChildren(...SITE.videoGroups.map(buildFolderCard));
     $("#stats").replaceChildren(...SITE.stats.map(buildStat));
     renderHeroFacts();
