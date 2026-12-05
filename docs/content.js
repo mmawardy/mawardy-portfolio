@@ -150,7 +150,7 @@ window.SITE = {
       cover: "assets/design/nashy/p01.jpg",
       pages: Array.from({ length: 23 }, (_, i) => `assets/design/nashy/p${String(i + 1).padStart(2, "0")}.jpg`),
       video: { title: { ar: "الريل الإعلاني: المهم التصميم", en: "Ad Reel: Design Comes First" }, topic: "BRANDING", video: `${VIDEO_BASE}nashy-ad-reel.mp4`, poster: "assets/posters/nashy-ad-reel.jpg" },
-      url: "https://www.behance.net/mohamedalmawar",
+      url: "https://www.behance.net/gallery/259521551/Nashy-Interior-Brand-Identity-Ad-Reel",
     },
     {
       name: { ar: "نانسي المصري", en: "Nancy Elmasry" },
