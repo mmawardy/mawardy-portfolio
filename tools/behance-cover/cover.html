@@ -74,7 +74,7 @@ const layouts={1:[{x:250,y:20,w:400,r:3,z:3}],
 const L=layouts[Math.min(imgs.length,3)];
 imgs.slice(0,3).forEach((src,i)=>{const o=L[i];const d=document.createElement('div');d.className='ph';d.style.setProperty('--w',o.w+'px');
  d.style.left=o.x+'px';d.style.top=o.y+'px';d.style.transform=`rotate(${o.r}deg)`;d.style.zIndex=o.z;
- d.innerHTML=`<div class="scr"><div class="notch"></div><img src="img/${src}">${o.z===3?'<div class="play"></div>':''}</div>`;P.append(d)});
+ d.innerHTML=`<div class="scr"><div class="notch"></div><img src="img/${src}">${o.z===3&&!q.noplay?'<div class="play"></div>':''}</div>`;P.append(d)});
 if(q.count){const c=document.createElement('div');c.className='count';c.textContent=q.count;document.getElementById('c').append(c)}
 document.fonts.ready.then(()=>{fit(l1,q.size||160);if(q.l2)fit(l2,q.size||160);
  const tb=document.getElementById('title').getBoundingClientRect();ar.style.top=(tb.bottom+30)+'px';
