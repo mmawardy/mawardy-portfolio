@@ -7,7 +7,7 @@
 
   const VIDEO_COUNT = SITE.videoGroups.reduce((sum, group) => sum + group.items.length, 0);
   const GROUP_COUNT = SITE.videoGroups.length;
-  const POST_COUNT = (SITE.posts || []).length;
+  const POST_COUNT = (SITE.posts || []).reduce((sum, group) => sum + group.carousels.length, 0);
   const videoStat = SITE.stats.find(stat => stat.label.en === "videos in this portfolio");
   if (videoStat) videoStat.value = VIDEO_COUNT;
 
@@ -32,8 +32,8 @@
       designSub: "لوجوهات وهويات بصرية كاملة: فكرة اللوجو، ودليل الاستخدام، والموك أبس، وأنيميشن اللوجو. اضغط على أي مشروع لمشاهدته.",
       pagesWord: "صفحة", viewBehance: "شوف المشروع على Behance",
       postsKicker: "03 / القسم الثالث", postsTitle: "بوستات السوشيال ميديا",
-      postsSub: `${POST_COUNT} بوست كاروسيل لإنستجرام وفيسبوك: محتوى مكتوب بيشد ويخلّي الناس تسحب لآخر شريحة، وتصميم بهوية البراند. اضغط على أي بوست لتصفّح شرايحه.`,
-      slidesWord: "شريحة",
+      postsSub: `${POST_COUNT} بوست كاروسيل لإنستجرام وفيسبوك: محتوى مكتوب بيشد ويخلّي الناس تسحب لآخر شريحة، وتصميم بهوية البراند. اضغط على أي عميل لتصفّح كل بوستاته.`,
+      slidesWord: "شريحة", postsWord: "بوست",
       webKicker: "04 / القسم الرابع", webTitle: "برمجة المواقع",
       webSub: "مواقع منشورة لأطباء ومصممين ومنصات رقمية. اضغط على أي موقع لزيارته.",
       appsKicker: "05 / القسم الخامس", appsTitle: "تطبيقات وألعاب",
@@ -67,8 +67,8 @@
       designSub: "Logos and complete brand identities: the logo idea, usage guidelines, mockups and logo animation. Select a project to view it.",
       pagesWord: "pages", viewBehance: "View on Behance",
       postsKicker: "03 / THIRD SECTION", postsTitle: "Social Media Posts",
-      postsSub: `${POST_COUNT} carousel posts for Instagram and Facebook: copy that keeps people swiping to the last slide, designed in the brand's identity. Select a post to browse its slides.`,
-      slidesWord: "slides",
+      postsSub: `${POST_COUNT} carousel posts for Instagram and Facebook: copy that keeps people swiping to the last slide, designed in the brand's identity. Select a client to browse all their posts.`,
+      slidesWord: "slides", postsWord: "posts",
       webKicker: "04 / FOURTH SECTION", webTitle: "Web Development",
       webSub: "Published websites for doctors, designers and digital platforms. Select a site to visit.",
       appsKicker: "05 / FIFTH SECTION", appsTitle: "Apps & Games",
@@ -250,31 +250,39 @@
     document.body.classList.add("is-locked");
   };
 
-  const buildPost = (post) => {
+  const buildPost = (group) => {
     const card = el("button", "post-card reveal-card");
     card.type = "button";
-    card.setAttribute("aria-label", post.title[lang]);
+    card.setAttribute("aria-label", group.client[lang]);
     const frame = el("div", "post-frame");
-    frame.append(image(post.slides[0], post.title[lang]), el("span", "post-count", `1/${post.slides.length}`));
+    frame.append(...group.carousels.slice(0, 5).map((post) => image(post.slides[0], post.title[lang])));
     const meta = el("div", "post-meta");
-    meta.append(el("p", "post-client", post.client[lang]), el("p", "post-title", post.title[lang]));
+    const text = el("div");
+    text.append(el("p", "post-title", group.client[lang]), el("p", "post-client", group.kind[lang]));
+    meta.append(text, el("span", "post-count", `${group.carousels.length} ${t("postsWord")}`));
     card.append(frame, meta);
-    card.addEventListener("click", () => openPost(post));
+    card.addEventListener("click", () => openPosts(group));
     return card;
   };
 
-  const openPost = (post) => {
-    $("#collectionTitle").textContent = post.title[lang];
-    $("#collectionDesc").textContent = `${post.client[lang]} — ${post.desc[lang]}`;
-    $("#collectionCount").textContent = `${post.slides.length} ${t("slidesWord")}`;
-    const slides = post.slides.map((src, i) => {
-      const link = externalLink(src, "design-page post-slide");
-      link.append(image(src, `${post.title[lang]} ${i + 1}`));
-      return link;
+  const openPosts = (group) => {
+    $("#collectionTitle").textContent = group.client[lang];
+    $("#collectionDesc").textContent = group.desc[lang];
+    $("#collectionCount").textContent = `${group.carousels.length} ${t("postsWord")}`;
+    const rows = group.carousels.map((post) => {
+      const row = el("div", "post-row");
+      const strip = el("div", "post-strip");
+      strip.append(...post.slides.map((src, i) => {
+        const link = externalLink(src, "post-slide");
+        link.append(image(src, `${post.title[lang]} ${i + 1}`));
+        return link;
+      }));
+      row.append(el("p", "post-row-title", post.title[lang]), strip);
+      return row;
     });
-    const items = [...slides];
-    if (post.url) {
-      const more = externalLink(post.url, "btn btn-line design-behance");
+    const items = [...rows];
+    if (group.url) {
+      const more = externalLink(group.url, "btn btn-line design-behance");
       more.textContent = t("viewBehance");
       items.push(more);
     }
