@@ -308,6 +308,13 @@ window.SITE = {
       ],
     },
     {
+      title: { ar: "عقارات دبي", en: "Dubai Real Estate" },
+      desc: { ar: "ريلز لبروكرز عقارات في دبي: طيران بالقمر الصناعي لحد موقع المشروع، أرقام وأسعار نيون، فقاعة للمتكلم، كابشن مصري كلمة بكلمة، وخطة الدفع في الآخر.", en: "Reels for Dubai property brokers: a satellite flyover to the plot, neon prices and numbers, a talking-head bubble, word-by-word Egyptian captions and the payment plan at the end." },
+      items: [
+        { title: { ar: "ذا جراوندز من الدار", en: "The Grounds by Aldar" }, topic: "REAL ESTATE", video: `${VIDEO_BASE}grounds-aldar.mp4`, poster: "assets/posters/grounds-aldar.jpg" },
+      ],
+    },
+    {
       title: { ar: "أوبليسك", en: "Obelisk Agency" },
       desc: { ar: "ريل إطلاق الهوية الجديدة لوكالة أوبليسك، وسلسلة تريكات ماركتنج بموشن جرافيك وصوتي، بألوان العنابي والبرتقالي والرموز الفرعونية.", en: "The new-identity launch reel for Obelisk Agency and a marketing-tips series in motion graphics with my voiceover, in burgundy, orange and Egyptian motifs." },
       items: [
