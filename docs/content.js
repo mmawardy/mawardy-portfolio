@@ -125,7 +125,7 @@ window.SITE = {
       kind: { ar: "بوستات كاروسيل لاستوديو تصميم داخلي وتنفيذ", en: "Instagram carousels for an interior design and fit-out studio" },
       desc: { ar: "١٠ بوستات بهوية ناشي: هوك على الغلاف بصورة م. يوسف، ومعلومة تصميم في كل شريحة (قبل وبعد، خطوات، أسعار، إضاءة)، وفي الآخر دعوة للرسايل عشان العميل يسأل على السعر.", en: "10 posts in the Nashy identity: a hook on the cover with Eng. Youssif's photo, one design insight per slide (before/after, steps, cost, lighting) and a DM call to action that brings price enquiries." },
       cover: "assets/posts/nashy/mistakes/01.jpg",
-      url: "",
+      url: "https://www.behance.net/gallery/259587565/Nashy-Interior-Instagram-Carousels",
       carousels: [
         { title: { ar: "٥ غلطات بتبوّظ الشقة قبل التشطيب", en: "5 Mistakes Before Finishing Your Flat" }, slides: nashySlides("mistakes") },
         { title: { ar: "شوف شقتك قبل ما تتنفذ", en: "See Your Home Before It's Built" }, slides: nashySlides("design-3d") },
