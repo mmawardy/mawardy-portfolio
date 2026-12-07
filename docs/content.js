@@ -1,5 +1,6 @@
 // All editable site data lives here: contact details, photo, stats and projects.
 // Videos live in the repository but outside the published folder, which keeps deployments small.
+const nashySlides = (slug) => Array.from({ length: 7 }, (_, i) => `assets/posts/nashy/${slug}/${String(i + 1).padStart(2, "0")}.jpg`);
 const nancySlides = (slug) => Array.from({ length: 7 }, (_, i) => `assets/posts/nancy/${slug}/${String(i + 1).padStart(2, "0")}.jpg`);
 const VIDEO_BASE = "https://raw.githubusercontent.com/mmawardy/mawardy-portfolio/main/assets/video/";
 
@@ -119,6 +120,25 @@ window.SITE = {
 
   // Social Media Posts section: one card per client; it opens all of that client's carousels.
   posts: [
+    {
+      client: { ar: "ناشي للتصميم الداخلي", en: "Nashy Interior" },
+      kind: { ar: "بوستات كاروسيل لاستوديو تصميم داخلي وتنفيذ", en: "Instagram carousels for an interior design and fit-out studio" },
+      desc: { ar: "١٠ بوستات بهوية ناشي: هوك على الغلاف بصورة م. يوسف، ومعلومة تصميم في كل شريحة (قبل وبعد، خطوات، أسعار، إضاءة)، وفي الآخر دعوة للرسايل عشان العميل يسأل على السعر.", en: "10 posts in the Nashy identity: a hook on the cover with Eng. Youssif's photo, one design insight per slide (before/after, steps, cost, lighting) and a DM call to action that brings price enquiries." },
+      cover: "assets/posts/nashy/mistakes/01.jpg",
+      url: "",
+      carousels: [
+        { title: { ar: "٥ غلطات بتبوّظ الشقة قبل التشطيب", en: "5 Mistakes Before Finishing Your Flat" }, slides: nashySlides("mistakes") },
+        { title: { ar: "شوف شقتك قبل ما تتنفذ", en: "See Your Home Before It's Built" }, slides: nashySlides("design-3d") },
+        { title: { ar: "محتاج مهندس ديكور ليه؟", en: "Why Hire An Interior Designer?" }, slides: nashySlides("why-engineer") },
+        { title: { ar: "الإضاءة سر الفخامة", en: "Lighting Is The Secret Of Luxury" }, slides: nashySlides("lighting") },
+        { title: { ar: "أوضة نوم زي الفندق", en: "A Hotel-Style Bedroom" }, slides: nashySlides("bedroom") },
+        { title: { ar: "الرخيص بيطلع غالي", en: "Cheap Ends Up Expensive" }, slides: nashySlides("cheap-materials") },
+        { title: { ar: "من أول رسالة لحد المفتاح", en: "From First Message To Keys" }, slides: nashySlides("process") },
+        { title: { ar: "٥ قواعد للمطبخ الصح", en: "5 Rules For The Right Kitchen" }, slides: nashySlides("kitchen") },
+        { title: { ar: "التشطيب هيتكلف كام؟", en: "How Much Will Finishing Cost?" }, slides: nashySlides("cost") },
+        { title: { ar: "مش مجرد مساحة… دي بصمة تصميم", en: "Not Just A Space — A Design Signature" }, slides: nashySlides("signature") },
+      ],
+    },
     {
       client: { ar: "كوتش نانسي المصري", en: "Coach Nancy Elmasry" },
       kind: { ar: "بوستات كاروسيل إنستجرام لكوتش فيتنس للبنات", en: "Instagram carousels for a women's fitness coach" },
@@ -305,6 +325,17 @@ window.SITE = {
         { title: { ar: "السبورة والأنيميشن في الشرح", en: "Whiteboard Animation For Teachers" }, topic: "TIPS", video: `${VIDEO_BASE}mawardy-t-board.mp4`, poster: "assets/posters/mawardy-t-board.jpg" },
         { title: { ar: "سلسلة فيديوهات الامتحانات", en: "Exam Season Video Series" }, topic: "TIPS", video: `${VIDEO_BASE}mawardy-t-exam.mp4`, poster: "assets/posters/mawardy-t-exam.jpg" },
         { title: { ar: "ابني اسمك كمدرس", en: "Build Your Name As A Teacher" }, topic: "TIPS", video: `${VIDEO_BASE}mawardy-t-brand.mp4`, poster: "assets/posters/mawardy-t-brand.jpg" },
+      ],
+    },
+    {
+      title: { ar: "ناشي للتصميم الداخلي", en: "Nashy Interior" },
+      desc: { ar: "٥ ريلز موشن جرافيك بهوية ناشي وبصوتي: غلطات التشطيب، الإضاءة، التصميم ثري دي، أوضة النوم، وخطوات الشغل من أول رسالة لحد المفتاح، وكل ريل بيخلص بدعوة للرسايل.", en: "5 motion-graphics reels in the Nashy identity, voiced by me: finishing mistakes, lighting, 3D design, the bedroom and the process from first message to keys, each ending with a DM call to action." },
+      items: [
+        { title: { ar: "قبل ما تشطّب شقتك", en: "Before You Finish Your Flat" }, topic: "INTERIOR", video: `${VIDEO_BASE}nashy-reel-01.mp4`, poster: "assets/posters/nashy-reel-01.jpg" },
+        { title: { ar: "سر الفخامة في النور", en: "Luxury Is In The Lighting" }, topic: "INTERIOR", video: `${VIDEO_BASE}nashy-reel-02.mp4`, poster: "assets/posters/nashy-reel-02.jpg" },
+        { title: { ar: "شوف شقتك قبل ما تتنفذ", en: "See Your Home In 3D First" }, topic: "INTERIOR", video: `${VIDEO_BASE}nashy-reel-03.mp4`, poster: "assets/posters/nashy-reel-03.jpg" },
+        { title: { ar: "أوضة نوم زي الفندق", en: "A Hotel-Style Bedroom" }, topic: "INTERIOR", video: `${VIDEO_BASE}nashy-reel-04.mp4`, poster: "assets/posters/nashy-reel-04.jpg" },
+        { title: { ar: "من أول رسالة لحد المفتاح", en: "From First Message To Keys" }, topic: "INTERIOR", video: `${VIDEO_BASE}nashy-reel-05.mp4`, poster: "assets/posters/nashy-reel-05.jpg" },
       ],
     },
     {
