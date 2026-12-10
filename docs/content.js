@@ -328,6 +328,13 @@ window.SITE = {
       ],
     },
     {
+      title: { ar: "أنيميشن", en: "Animation" },
+      desc: { ar: "قصص أنيميشن مرسومة بتحكي مشكلة صاحب البيزنس وإزاي الفيديو والهوية بيغيروا كل حاجة.", en: "Hand-painted animated stories about a business owner's problem and how video and branding turn it around." },
+      items: [
+        { title: { ar: "شاورما عم زين", en: "Uncle Zain's Shawarma" }, topic: "ANIMATION", video: `${VIDEO_BASE}mawardy-anim-zain.mp4`, poster: "assets/posters/mawardy-anim-zain.jpg" },
+      ],
+    },
+    {
       title: { ar: "ناشي للتصميم الداخلي", en: "Nashy Interior" },
       desc: { ar: "٥ ريلز موشن جرافيك بهوية ناشي وبصوتي: غلطات التشطيب، الإضاءة، التصميم ثري دي، أوضة النوم، وخطوات الشغل من أول رسالة لحد المفتاح، وكل ريل بيخلص بدعوة للرسايل.", en: "5 motion-graphics reels in the Nashy identity, voiced by me: finishing mistakes, lighting, 3D design, the bedroom and the process from first message to keys, each ending with a DM call to action." },
       items: [
