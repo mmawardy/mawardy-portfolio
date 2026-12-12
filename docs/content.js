@@ -121,6 +121,16 @@ window.SITE = {
   // Social Media Posts section: one card per client; it opens all of that client's carousels.
   posts: [
     {
+      client: { ar: "ميكب ارتست", en: "Makeup Artist" },
+      kind: { ar: "بوستات كاروسيل لميكب ارتست", en: "Instagram carousels for a makeup artist" },
+      desc: { ar: "كاروسيلين من صور موبايل عادية: إضاءة استوديو وخلفيات من لون اللوك اتعملت بالذكاء الاصطناعي، وفكرة واحدة لكل بوست، وخط عربي مرسوم.", en: "Two carousels built from ordinary phone photos: studio light and backdrops in the colour of each look, made with AI relighting, one idea per post and hand-drawn Arabic type." },
+      cover: "assets/posts/makeup/red-on-pink/01.jpg",
+      carousels: [
+        { title: { ar: "أحمر على بينك؟", en: "Red On Pink?" }, slides: ["assets/posts/makeup/red-on-pink/01.jpg", "assets/posts/makeup/red-on-pink/02.jpg", "assets/posts/makeup/red-on-pink/03.jpg", "assets/posts/makeup/red-on-pink/04.jpg"] },
+        { title: { ar: "لوك سهرة هادي", en: "A Soft Evening Look" }, slides: ["assets/posts/makeup/evening/01.jpg", "assets/posts/makeup/evening/02.jpg", "assets/posts/makeup/evening/03.jpg", "assets/posts/makeup/evening/04.jpg", "assets/posts/makeup/evening/05.jpg"] }
+      ]
+    },
+    {
       client: { ar: "ناشي للتصميم الداخلي", en: "Nashy Interior" },
       kind: { ar: "بوستات كاروسيل لاستوديو تصميم داخلي وتنفيذ", en: "Instagram carousels for an interior design and fit-out studio" },
       desc: { ar: "١٠ بوستات بهوية ناشي: هوك على الغلاف بصورة م. يوسف، ومعلومة تصميم في كل شريحة (قبل وبعد، خطوات، أسعار، إضاءة)، وفي الآخر دعوة للرسايل عشان العميل يسأل على السعر.", en: "10 posts in the Nashy identity: a hook on the cover with Eng. Youssif's photo, one design insight per slide (before/after, steps, cost, lighting) and a DM call to action that brings price enquiries." },
@@ -198,6 +208,13 @@ window.SITE = {
   // The first item supplies the folder cover.
   // `poster` is the still shown in the thumbnail until the video plays.
   videoGroups: [
+    {
+      title: { ar: "ميكب ارتست", en: "Makeup Artist" },
+      desc: { ar: "فيديو سيلفي بالموبايل اتحوّل للقطة حملة بيوتي: إضاءة استوديو ناعمة وخلفية من لون اللبس بالذكاء الاصطناعي، من غير تصوير جديد.", en: "A phone selfie clip turned into a beauty campaign shot: soft studio light and a backdrop in the outfit's colour, made with AI relighting and no reshoot." },
+      items: [
+        { title: { ar: "من الموبايل للاستوديو", en: "From Phone To Studio" }, topic: "BEAUTY", video: "https://raw.githubusercontent.com/mmawardy/mawardy-portfolio/main/assets/video/makeup-studio-relight.mp4", poster: "assets/posters/makeup-studio-relight.jpg" }
+      ]
+    },
     {
       title: { ar: "ريلز مواردي", en: "Mawardy Reels" },
       desc: { ar: "كل ريلز البيرسونال براند بتاعتي في مكان واحد: أفكار ونصايح فيديو للبراندات والدكاترة والمهندسين والمطاعم والمحامين والورش والمدرسين والعقارات، وأدوات بتوفر وقتك.", en: "All my personal-brand reels in one place: video ideas and tips for brands, doctors, engineers, restaurants, lawyers, workshops, teachers and real estate, plus tools that save you time." },
