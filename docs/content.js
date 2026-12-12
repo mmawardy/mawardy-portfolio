@@ -125,6 +125,7 @@ window.SITE = {
       kind: { ar: "بوستات كاروسيل لميكب ارتست", en: "Instagram carousels for a makeup artist" },
       desc: { ar: "كاروسيلين من صور موبايل عادية: إضاءة استوديو وخلفيات من لون اللوك اتعملت بالذكاء الاصطناعي، وفكرة واحدة لكل بوست، وخط عربي مرسوم.", en: "Two carousels built from ordinary phone photos: studio light and backdrops in the colour of each look, made with AI relighting, one idea per post and hand-drawn Arabic type." },
       cover: "assets/posts/makeup/red-on-pink/01.jpg",
+      url: "https://www.behance.net/gallery/259873417/Makeup-Artist-Beauty-Film-Carousels",
       carousels: [
         { title: { ar: "أحمر على بينك؟", en: "Red On Pink?" }, slides: ["assets/posts/makeup/red-on-pink/01.jpg", "assets/posts/makeup/red-on-pink/02.jpg", "assets/posts/makeup/red-on-pink/03.jpg", "assets/posts/makeup/red-on-pink/04.jpg"] },
         { title: { ar: "لوك سهرة هادي", en: "A Soft Evening Look" }, slides: ["assets/posts/makeup/evening/01.jpg", "assets/posts/makeup/evening/02.jpg", "assets/posts/makeup/evening/03.jpg", "assets/posts/makeup/evening/04.jpg", "assets/posts/makeup/evening/05.jpg"] }
