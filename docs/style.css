@@ -465,3 +465,10 @@ html[dir="rtl"] .dock-lang { border-radius: 999px 0 0 999px; }
 .post-slide img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .post-slide:hover img { transform: scale(1.04); }
 @media (max-width: 900px) { .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .post-strip { grid-auto-columns: 42%; scroll-snap-type: x mandatory; } .post-slide { scroll-snap-align: start; } }
+
+/* SEO: hidden H1 and footer service links */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.foot-services { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; width: 100%; margin-bottom: 18px; }
+.foot-services a { color: var(--cream-dim); font-size: 14px; text-decoration: none; }
+.foot-services a:hover { color: var(--cream); text-decoration: underline; }
+.foot { flex-wrap: wrap; }
