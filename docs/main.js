@@ -511,7 +511,9 @@
       [...picks, ...picks].forEach((src) => {
         const tile = el("img");
         tile.alt = "";
-        tile.src = src;
+        tile.src = src.replace("assets/posters/", "assets/posters/sm/");
+        tile.decoding = "async";
+        tile.onerror = () => { tile.onerror = null; tile.src = src; };
         track.append(tile);
       });
       col.append(track);

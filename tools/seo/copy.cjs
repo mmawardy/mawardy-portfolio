@@ -341,3 +341,4 @@ exports.BLOG = [
     ],
   },
 ];
+exports.BLOG.push(...require("./blog-more.cjs"));

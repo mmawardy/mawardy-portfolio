@@ -105,7 +105,7 @@ ${alt}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Anton&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/pages.css?v=2">
+<link rel="stylesheet" href="/pages.css?v=3">
 <script type="application/ld+json">
 ${JSON.stringify(schema)}
 </script>
@@ -302,10 +302,11 @@ for (const b of BLOG) {
     <p class="kicker">مقالات مواردي · ${b.date}</p>
     <h1>${esc(b.title)}</h1>
     <p class="lead">${esc(b.desc)}</p>
-    ${b.body.map(([tag, text]) => `<${tag}>${esc(text)}</${tag}>`).join("\n    ")}
+    ${b.body.map(([tag, text]) => (Array.isArray(text) ? `<${tag}>${text.map((t) => `<li>${esc(t)}</li>`).join("")}</${tag}>` : `<${tag}>${esc(text)}</${tag}>`)).join("\n    ")}
     <p class="byline">كتبها <a href="/">محمد المواردي</a>، مونتير ومصمم موشن جرافيك، +90 عميل و+8 سنين خبرة.</p>
   </article>
   ${vids.length ? `<section class="block"><h2>أمثلة من شغلي</h2><div class="examples is-video">${vids.map((v) => videoCard(v)).join("")}</div>${ind ? `<p class="more"><a href="/for/${ind.slug}/">كل فيديوهات ${esc(ind.name)}</a></p>` : ""}</section>` : ""}
+  ${ind ? `<section class="block"><h2>خدمات مرتبطة</h2><nav class="other-links">${ind.services.map((sl) => SERVICES.find((x) => x.slug === sl)).map((x) => `<a href="/${x.slug}/">${esc(x.ar.name)}</a>`).join("")}<a href="/for/${ind.slug}/">فيديوهات ${esc(li(ind.name))}</a></nav></section>` : ""}
   ${ctaBlock("ar", "عايز حد يعملهولك؟", `أهلًا، قريت مقالة «${b.title}» وعايز أعرف الأسعار`)}
   <section class="block others"><h2>مقالات تانية</h2><nav class="other-links">${BLOG.filter((o) => o !== b).map((o) => `<a href="/blog/${o.slug}/">${esc(o.title)}</a>`).join("")}</nav></section>`;
   const schema = { "@context": "https://schema.org", "@graph": [
@@ -320,7 +321,7 @@ for (const b of BLOG) {
   <section class="hero"><p class="kicker">مقالات</p><h1>مقالات عن الفيديو والتسويق لأصحاب البيزنس</h1>
     <p class="lead">نصايح عملية عن الريلز والمونتاج والموشن جرافيك والهوية البصرية، مكتوبة لأصحاب البيزنس.</p></section>
   <section class="block"><div class="posts-list">
-    ${BLOG.map((b) => `<a class="post-card" href="/blog/${b.slug}/"><b>${esc(b.title)}</b><span>${esc(b.desc)}</span></a>`).join("\n    ")}
+    ${[...BLOG].reverse().map((b) => `<a class="post-card" href="/blog/${b.slug}/"><b>${esc(b.title)}</b><span>${esc(b.desc)}</span></a>`).join("\n    ")}
   </div></section>`;
   const schema = { "@context": "https://schema.org", "@graph": [{ "@type": "Blog", name: "مقالات مواردي", url, author: person }, crumbs([["مواردي", `${ORIGIN}/`], ["مقالات", url]])] };
   write("blog", shell({ title: "مقالات عن الفيديو والريلز والتسويق | مواردي", desc: "نصايح عملية لأصحاب البيزنس عن الريلز والمونتاج والموشن جرافيك والهوية البصرية.", url, schema, body }));
@@ -353,6 +354,26 @@ Allow: /
 
 Sitemap: ${ORIGIN}/sitemap.xml
 Sitemap: ${ORIGIN}/sitemap-video.xml
+`);
+
+// ---------- llms.txt (a plain summary for AI search engines) ----------
+fs.writeFileSync(path.join(DOCS, "llms.txt"), `# Mawardy | مواردي — Mohamed Almawardy (محمد المواردي)
+
+> Video editor, motion designer, graphic designer and web developer based in Egypt, working with clients in Egypt and the Gulf. 90+ clients, 8+ years, ${VIDEOS.length} videos in the portfolio. Prices are sent on request via WhatsApp +201065295984.
+
+## Services
+${SERVICES.map((s) => `- [${s.en.name} / ${s.ar.name}](${ORIGIN}/${s.slug}/): ${s.en.desc}`).join("\n")}
+
+## Industries (Arabic)
+${INDUSTRIES.map((i) => `- [${i.name}](${ORIGIN}/for/${i.slug}/): ${i.desc}`).join("\n")}
+
+## Articles (Arabic)
+${BLOG.map((b) => `- [${b.title}](${ORIGIN}/blog/${b.slug}/): ${b.desc}`).join("\n")}
+
+## Portfolio
+- [All videos](${ORIGIN}/work/)
+- [Behance](https://www.behance.net/mohamedalmawar)
+- [Instagram](https://www.instagram.com/justmo222)
 `);
 
 // ---------- footer links on the home page ----------
