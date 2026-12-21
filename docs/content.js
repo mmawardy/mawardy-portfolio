@@ -178,6 +178,30 @@ window.SITE = {
   // Graphic Design & Branding section: each project opens its pages (and logo animation) in a gallery.
   designs: [
     {
+      name: { ar: "فري هاند للدعاية والإعلان", en: "FreeHand" },
+      kind: { ar: "دليل هوية بصرية كامل لوكالة دعاية وطباعة وتغليف", en: "Full brand guidelines for an advertising, print and packaging agency" },
+      desc: {
+        ar: "لوجو على شكل إيد بتكتب اسمها: السبابة والإبهام والكف بيعملوا حرف F، والكُم الأحمر قاعدته ورمز لـ«شمّر عن دراعك». الدليل ٦٢ صفحة: الشعار وقواعده، الألوان والخطوط، نقش اليد، أسلوب الصور، الأدوات المكتبية، التغليف والطباعة، المحل والعربيات واليونيفورم، السوشيال ميديا والموشن.",
+        en: "A hand that writes its own name: the index finger, thumb and palm form the letter F, and the red sleeve is its base — a nod to rolling up your sleeves. A 62-page guide: logo and rules, colour and type, the hand pattern, photography, stationery, packaging and print, storefront, vehicles and uniforms, social media and motion.",
+      },
+      tags: ["Logo", "Brand Guidelines", "Packaging", "Applications"],
+      cover: "assets/design/freehand/p01.jpg",
+      pages: Array.from({ length: 62 }, (_, i) => `assets/design/freehand/p${String(i + 1).padStart(2, "0")}.jpg`),
+      url: "https://www.behance.net/mohamedalmawar",
+    },
+    {
+      name: { ar: "الهدى للتكنولوجيا الحديثة", en: "HMTC" },
+      kind: { ar: "دليل هوية بصرية كامل لشركة توريد خطوط إنتاج الكرتون والورق", en: "Full brand guidelines for a corrugated board and paper lines supplier" },
+      desc: {
+        ar: "رمز على حرف H مرسوم من مكونات الصناعة نفسها: لفافتين ورق، وشريط ورق بيلف حواليهم، ولوح كرتون مضلع في النص، فبيتقري حرف وخط إنتاج في نفس الوقت. الدليل ٤٨ صفحة: الشعار وقواعده، هوية المهندس محمد عوض، الألوان والخطوط، الأيقونات، المطبوعات، الهوية في المصنع والميدان، السوشيال ميديا والفيديو.",
+        en: "An H drawn from the industry itself: two paper rolls, a paper web wrapping around them and a corrugated board in the middle — it reads as a letter and a production line at once. A 48-page guide: logo and rules, the founder's personal mark, colour and type, icons, print, the brand on the factory floor and in the field, social media and video.",
+      },
+      tags: ["Logo", "Brand Guidelines", "Industrial", "Applications"],
+      cover: "assets/design/hmtc/p01.jpg",
+      pages: Array.from({ length: 48 }, (_, i) => `assets/design/hmtc/p${String(i + 1).padStart(2, "0")}.jpg`),
+      url: "https://www.behance.net/mohamedalmawar",
+    },
+    {
       name: { ar: "ناشي للتصميم الداخلي", en: "Nashy Interior" },
       kind: { ar: "هوية بصرية كاملة وريل إعلاني لاستوديو تصميم داخلي", en: "Full brand identity and ad reel for an interior design studio" },
       desc: {
