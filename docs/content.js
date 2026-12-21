@@ -187,7 +187,7 @@ window.SITE = {
       tags: ["Logo", "Brand Guidelines", "Packaging", "Applications"],
       cover: "assets/design/freehand/p01.jpg",
       pages: Array.from({ length: 62 }, (_, i) => `assets/design/freehand/p${String(i + 1).padStart(2, "0")}.jpg`),
-      url: "https://www.behance.net/mohamedalmawar",
+      url: "https://www.behance.net/gallery/260294251/FreeHand-Brand-Identity-Guidelines",
     },
     {
       name: { ar: "الهدى للتكنولوجيا الحديثة", en: "HMTC" },
@@ -199,7 +199,7 @@ window.SITE = {
       tags: ["Logo", "Brand Guidelines", "Industrial", "Applications"],
       cover: "assets/design/hmtc/p01.jpg",
       pages: Array.from({ length: 48 }, (_, i) => `assets/design/hmtc/p${String(i + 1).padStart(2, "0")}.jpg`),
-      url: "https://www.behance.net/mohamedalmawar",
+      url: "https://www.behance.net/gallery/260294329/HMTC-Brand-Identity-Guidelines",
     },
     {
       name: { ar: "ناشي للتصميم الداخلي", en: "Nashy Interior" },
