@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://mawardy.space/sitemap.xml
+Sitemap: https://mawardy.space/sitemap-video.xml
