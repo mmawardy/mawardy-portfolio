@@ -285,7 +285,7 @@ for (const v of VIDEOS) {
       ${list.map((v) => videoCard(v)).join("\n      ")}
     </div></section>` : ""; }).join("\n  ")}
   ${ctaBlock("ar", "عايز فيديو لبيزنسك؟", "أهلًا، عايز أعرف أسعار الفيديوهات")}`;
-  const schema = { "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", name: "كل الفيديوهات", url, hasPart: VIDEOS.slice(0, 50).map((v) => ({ "@type": "VideoObject", name: v.title.ar, url: `${ORIGIN}/work/${v.slug}/` })) }, crumbs([["مواردي", `${ORIGIN}/`], ["كل الفيديوهات", url]])] };
+  const schema = { "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", name: "كل الفيديوهات", url, mainEntity: { "@type": "ItemList", numberOfItems: VIDEOS.length, itemListElement: VIDEOS.slice(0, 50).map((v, i) => ({ "@type": "ListItem", position: i + 1, name: v.title.ar, url: `${ORIGIN}/work/${v.slug}/` })) } }, crumbs([["مواردي", `${ORIGIN}/`], ["كل الفيديوهات", url]])] };
   write("work", shell({ title: "كل الفيديوهات: ريلز وإعلانات وموشن جرافيك | محمد المواردي", desc: `${VIDEOS.length} فيديو من شغل محمد المواردي: ريلز وإعلانات وموشن جرافيك لعيادات وعقارات ومطاعم وجيمات وبراندات.`, url, schema, body }));
   urls.push({ loc: url });
 }
