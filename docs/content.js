@@ -187,6 +187,7 @@ window.SITE = {
       tags: ["Logo", "Brand Guidelines", "Fashion", "Packaging"],
       cover: "assets/design/bint-elgeran/p01.jpg",
       pages: Array.from({ length: 15 }, (_, i) => `assets/design/bint-elgeran/p${String(i + 1).padStart(2, "0")}.jpg`),
+      url: "https://www.behance.net/gallery/260379445/Bint-El-Geran-Brand-Identity-Guidelines",
     },
     {
       name: { ar: "د. فتحي المواردي", en: "Dr. Fathy Almawardy" },
