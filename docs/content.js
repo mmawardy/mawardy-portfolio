@@ -187,6 +187,7 @@ window.SITE = {
       tags: ["Logo", "Brand Guidelines", "Medical", "Applications"],
       cover: "assets/design/fathy/p01.jpg",
       pages: Array.from({ length: 37 }, (_, i) => `assets/design/fathy/p${String(i + 1).padStart(2, "0")}.jpg`),
+      url: "https://www.behance.net/gallery/260355097/Dr-Fathy-Almawardy-Brand-Identity-Guidelines",
     },
     {
       name: { ar: "فري هاند للدعاية والإعلان", en: "FreeHand" },
