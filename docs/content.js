@@ -178,6 +178,17 @@ window.SITE = {
   // Graphic Design & Branding section: each project opens its pages (and logo animation) in a gallery.
   designs: [
     {
+      name: { ar: "بنت الجيران", en: "Bint El Geran" },
+      kind: { ar: "دليل هوية بصرية كامل لمحل لبس حريمي", en: "Full brand guidelines for a women's clothing store" },
+      desc: {
+        ar: "بنت الجيران هي البنت اللي في البيت اللي جنبك، ذوقها حلو والكل بيسألها «جايباه منين؟»، والمحل هو دولابها وهي فاتحاه لجاراتها. الفكرة جوه الحروف: كلمة «بنت» مكتوبة كأنها راك هدوم، نقطة الباء فستان على شماعة، ونقطتين التاء زرارين، ونقطة النون قلب، والفستان على الشماعة بقى الأيقونة لوحده. الدليل ١٥ صفحة: القصة والفكرة، اللوجو وعيلته وألوانه وقواعده، الألوان والخطوط والباترن، الشنط الورق وأكياس الشحن، التيكت والستيكر وكارت الشكر والعلبة، والسوشيال ميديا.",
+        en: "Bint El Geran — \"the girl next door\" — is the neighbour with great taste everyone asks \"where did you get that?\", and the store is her wardrobe opened to the neighbours. The idea lives inside the letters: the word \"Bint\" is written like a clothes rack, the dot of the B is a dress on a hanger, the two dots of the T are buttons and the dot of the N is a heart — and the dress on the hanger became the icon. A 15-page guide: story and idea, logo family, colours and rules, palette, type and pattern, paper bags and mailers, price tags, stickers, thank-you card and box, and social media.",
+      },
+      tags: ["Logo", "Brand Guidelines", "Fashion", "Packaging"],
+      cover: "assets/design/bint-elgeran/p01.jpg",
+      pages: Array.from({ length: 15 }, (_, i) => `assets/design/bint-elgeran/p${String(i + 1).padStart(2, "0")}.jpg`),
+    },
+    {
       name: { ar: "د. فتحي المواردي", en: "Dr. Fathy Almawardy" },
       kind: { ar: "دليل هوية بصرية كامل لعيادة جلدية وتناسلية", en: "Full brand guidelines for a dermatology and andrology clinic" },
       desc: {

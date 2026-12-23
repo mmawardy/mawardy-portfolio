@@ -147,5 +147,26 @@
    "#FCF1E8"
   ],
   "foot": "GUIDELINES"
+ },
+ {
+  "page": "design.html",
+  "out": "126-bint-elgeran-brand-identity-design.jpg",
+  "num": "126",
+  "chip": "Brand Identity",
+  "l1": "Bint El Geran",
+  "l2": "Brand Identity",
+  "ar": "هوية لمحل لبس حريمي",
+  "imgs": [
+   "d_bg_1.jpg",
+   "d_bg_2.jpg",
+   "d_bg_3.jpg"
+  ],
+  "sw": [
+   "#5A1A2E",
+   "#C9A36A",
+   "#D98A94",
+   "#F3D3D3"
+  ],
+  "foot": "GUIDELINES"
  }
 ]
