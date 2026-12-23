@@ -178,6 +178,17 @@ window.SITE = {
   // Graphic Design & Branding section: each project opens its pages (and logo animation) in a gallery.
   designs: [
     {
+      name: { ar: "د. فتحي المواردي", en: "Dr. Fathy Almawardy" },
+      kind: { ar: "دليل هوية بصرية كامل لعيادة جلدية وتناسلية", en: "Full brand guidelines for a dermatology and andrology clinic" },
+      desc: {
+        ar: "التخصص جزئين: البشرة والصحة التناسلية، فاللوجو بيقولهم الاتنين في رمز واحد وبهدوء: وش بنت ونجمة للبشرة والتجميل، ووش راجل بدقن لصحة الراجل، وبينهم سهم لفوق للتحسّن والثقة، وكله جوه قوس هو باب العيادة والخصوصية. ألوان بشرة ودفا مش أزرق مستشفيات، ونبرة كلام مصري هادي من غير تخويف. الدليل ٣٧ صفحة: الشعار ونسخه وقواعده، الألوان والخط والباترن، رموز التخصصات، الورقيات (الكارت والروشتة والخطاب والظرف وكارت المواعيد والختم)، الواجهة واليافطة والاستقبال ولوحة الإرشاد، الزي والكارنيه والشنط والعبوات، السوشيال والموبايل وإعلان الشارع.",
+        en: "The practice covers two things — skin and sexual health — so the mark says both, quietly: a woman's face with a star for skin and beauty, a bearded man's face for men's health, an upward arrow between them for improvement and confidence, all inside an arch that is the clinic door and the privacy behind it. Warm skin tones instead of hospital blue, and a calm, reassuring tone of voice. A 37-page guide: logo versions and rules, colour, type and pattern, specialty icons, stationery (card, prescription, letterhead, envelope, appointment card, stamp), facade, signage, reception and wayfinding, uniforms, badges, bags and packaging, social media, mobile and street ads.",
+      },
+      tags: ["Logo", "Brand Guidelines", "Medical", "Applications"],
+      cover: "assets/design/fathy/p01.jpg",
+      pages: Array.from({ length: 37 }, (_, i) => `assets/design/fathy/p${String(i + 1).padStart(2, "0")}.jpg`),
+    },
+    {
       name: { ar: "فري هاند للدعاية والإعلان", en: "FreeHand" },
       kind: { ar: "دليل هوية بصرية كامل لوكالة دعاية وطباعة وتغليف", en: "Full brand guidelines for an advertising, print and packaging agency" },
       desc: {
