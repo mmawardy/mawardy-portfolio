@@ -178,6 +178,18 @@ window.SITE = {
   // Graphic Design & Branding section: each project opens its pages (and logo animation) in a gallery.
   designs: [
     {
+      name: { ar: "نيرة للتصميم الداخلي", en: "Naira Interior" },
+      kind: { ar: "دليل هوية بصرية كامل لمكتب تصميم داخلي", en: "Full brand guidelines for an interior design studio" },
+      desc: {
+        ar: "نيرة براند تصميم داخلي بيشتغل على الأوضة كلها، والنور هو اللي بيبيّن الشغل. أي أوضة فيها ٣ حاجات: حيطان، وشباك، ونور، فرسمناهم بأبسط شكل وطلعوا حرف N: حيطتين ثابتين، والشعاع الأصفر داخل من الشباك ومعدّي بينهم. والشعار «كل أوضة وليها نورها». الدليل ٢٩ صفحة: القصة والقيم، فكرة اللوجو وبناؤه ومقاساته، كلمة نيرة ونسخ اللوجو وقواعده، الألوان ونسبها، الخطوط، الشعاع على الصورة وكعنصر جرافيك، الباترن، أسلوب التصوير ونبرة الكلام، الكارت وعرض السعر، قوالب البوستات والفيسبوك، اليافطة ولوحة موقع الشغل وشنطة العينات، وحركة اللوجو.",
+        en: "Naira is an interior design brand that works on the whole room — and light is what makes the work show. Every room has three things: walls, a window and light. Drawn as simply as possible, they became the letter N: two solid walls with a yellow beam coming through the window between them, under the line \"Every room has its own light\". A 29-page guide: story and values, logo idea, construction and sizes, wordmark and logo versions with rules, colour and proportions, type, the beam on photos and as a graphic element, pattern, photography style and tone of voice, business card and quotation, post and Facebook templates, signage, site board and sample bag, and logo motion.",
+      },
+      tags: ["Logo", "Brand Guidelines", "Interior Design", "Applications"],
+      cover: "assets/design/naira/p01.jpg",
+      pages: Array.from({ length: 29 }, (_, i) => `assets/design/naira/p${String(i + 1).padStart(2, "0")}.jpg`),
+      url: "https://www.behance.net/mohamedalmawar",
+    },
+    {
       name: { ar: "بنت الجيران", en: "Bint El Geran" },
       kind: { ar: "دليل هوية بصرية كامل لمحل لبس حريمي", en: "Full brand guidelines for a women's clothing store" },
       desc: {
