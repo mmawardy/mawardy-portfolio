@@ -187,7 +187,7 @@ window.SITE = {
       tags: ["Logo", "Brand Guidelines", "Interior Design", "Applications"],
       cover: "assets/design/naira/p01.jpg",
       pages: Array.from({ length: 29 }, (_, i) => `assets/design/naira/p${String(i + 1).padStart(2, "0")}.jpg`),
-      url: "https://www.behance.net/mohamedalmawar",
+      url: "https://www.behance.net/gallery/260512917/Naira-Interior-Brand-Identity-Guidelines",
     },
     {
       name: { ar: "بنت الجيران", en: "Bint El Geran" },
