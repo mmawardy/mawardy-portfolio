@@ -125,7 +125,7 @@ window.SITE = {
       kind: { ar: "بوسترات عروض لجيم سيدات", en: "Offer posters for a women's gym" },
       desc: { ar: "٣ بوسترات ستوري لجيم سيدات: عروض التدريب الشخصي بأربع باقات، وعروض ختام ٢٠٢٦ لاشتراكات ٣ و٦ شهور، وتحدي التحول الصحي بجوايزه. كل بوستر فيه رقم كبير بيشد العين، والسعر القديم مشطوب جنب الجديد، وزرار حجز واضح، بألوان الجيم الكحلي والأحمر.", en: "Three story posters for a women's gym: personal-training packages, year-end 2026 membership offers and a body-transformation challenge with prizes. Each one leads with a big number, shows the old price struck through next to the new one and ends on a clear booking button, in the gym's navy and red." },
       cover: "assets/posts/classfit/end-2026/01.jpg",
-      url: "https://www.behance.net/mohamedalmawar",
+      url: "https://www.behance.net/gallery/260537395/Class-Fit-Gym-Offer-Posters",
       carousels: [
         { title: { ar: "عروض التدريب الشخصي", en: "Personal Training Offers" }, slides: ["assets/posts/classfit/pt/01.jpg"] },
         { title: { ar: "عروض ختام ٢٠٢٦", en: "Year-End 2026 Offers" }, slides: ["assets/posts/classfit/end-2026/01.jpg"] },
