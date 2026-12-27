@@ -189,5 +189,26 @@
       "#B4C0CA"
     ],
     "foot": "GUIDELINES"
+  },
+  {
+    "page": "design.html",
+    "out": "128-classfit-gym-posters-design.jpg",
+    "num": "128",
+    "chip": "Social Media Design",
+    "l1": "Class Fit Gym",
+    "l2": "Offer Posters",
+    "ar": "بوسترات جيم سيدات",
+    "imgs": [
+      "d_cf_1.jpg",
+      "d_cf_2.jpg",
+      "d_cf_3.jpg"
+    ],
+    "sw": [
+      "#0E1124",
+      "#C8203F",
+      "#F2705E",
+      "#F8E7D8"
+    ],
+    "foot": "STORIES"
   }
 ]

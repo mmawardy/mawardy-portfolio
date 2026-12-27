@@ -121,6 +121,18 @@ window.SITE = {
   // Social Media Posts section: one card per client; it opens all of that client's carousels.
   posts: [
     {
+      client: { ar: "كلاس فت جيم", en: "Class Fit Gym" },
+      kind: { ar: "بوسترات عروض لجيم سيدات", en: "Offer posters for a women's gym" },
+      desc: { ar: "٣ بوسترات ستوري لجيم سيدات: عروض التدريب الشخصي بأربع باقات، وعروض ختام ٢٠٢٦ لاشتراكات ٣ و٦ شهور، وتحدي التحول الصحي بجوايزه. كل بوستر فيه رقم كبير بيشد العين، والسعر القديم مشطوب جنب الجديد، وزرار حجز واضح، بألوان الجيم الكحلي والأحمر.", en: "Three story posters for a women's gym: personal-training packages, year-end 2026 membership offers and a body-transformation challenge with prizes. Each one leads with a big number, shows the old price struck through next to the new one and ends on a clear booking button, in the gym's navy and red." },
+      cover: "assets/posts/classfit/end-2026/01.jpg",
+      url: "https://www.behance.net/mohamedalmawar",
+      carousels: [
+        { title: { ar: "عروض التدريب الشخصي", en: "Personal Training Offers" }, slides: ["assets/posts/classfit/pt/01.jpg"] },
+        { title: { ar: "عروض ختام ٢٠٢٦", en: "Year-End 2026 Offers" }, slides: ["assets/posts/classfit/end-2026/01.jpg"] },
+        { title: { ar: "تحدي التحول الصحي", en: "Transformation Challenge" }, slides: ["assets/posts/classfit/challenge/01.jpg"] },
+      ],
+    },
+    {
       client: { ar: "ميكب ارتست", en: "Makeup Artist" },
       kind: { ar: "بوستات كاروسيل لميكب ارتست", en: "Instagram carousels for a makeup artist" },
       desc: { ar: "كاروسيلين من صور موبايل عادية: إضاءة استوديو وخلفيات من لون اللوك اتعملت بالذكاء الاصطناعي، وفكرة واحدة لكل بوست، وخط عربي مرسوم.", en: "Two carousels built from ordinary phone photos: studio light and backdrops in the colour of each look, made with AI relighting, one idea per post and hand-drawn Arabic type." },
