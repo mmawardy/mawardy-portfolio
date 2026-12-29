@@ -230,7 +230,7 @@ exports.INDUSTRIES = [
     extraGroups: ["أنيميشن"],
   },
   {
-    slug: "gyms-fitness", groups: ["فيميل جيم", "الرياضة واللياقة"], topics: [], extras: [{ list: "posts", match: "nancy" }], services: ["video-editing", "social-media-design", "logo-branding"],
+    slug: "gyms-fitness", groups: ["فيميل جيم", "فوتبول", "الرياضة واللياقة"], topics: [], extras: [{ list: "posts", match: "nancy" }], services: ["video-editing", "social-media-design", "logo-branding"],
     name: "الجيم والكوتشات",
     title: "فيديوهات تمارين وريلز للجيم والكوتشات | مواردي",
     desc: "ريلز تمارين لصالات الجيم والكوتشات والرياضات القتالية، وبوستات كاروسيل وهوية بصرية لكوتش فيتنس. هوك، أسماء التمارين، كابشن كلمة بكلمة.",

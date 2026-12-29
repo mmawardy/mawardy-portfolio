@@ -282,6 +282,13 @@ window.SITE = {
   // `poster` is the still shown in the thumbnail until the video plays.
   videoGroups: [
     {
+      title: { ar: "فوتبول", en: "Football" },
+      desc: { ar: "مونتاج تمرين كورة سريع على الإيقاع: تصحيح ألوان كامل للقطات، وتأثير ليزر مرسوم حوالين اللاعب فريم بفريم، وموسيقى ومؤثرات صوت، ولوجو بحركة ثلاثية الأبعاد في الآخر.", en: "A fast football training edit cut to the beat: full color grade, a laser outline drawn around the player frame by frame, sound design and a 3D logo ending." },
+      items: [
+        { title: { ar: "تمرين كورة على الإيقاع", en: "Football Training Edit" }, topic: "FOOTBALL", video: `${VIDEO_BASE}football-training.mp4`, poster: "assets/posters/football-training.jpg" },
+      ],
+    },
+    {
       title: { ar: "ميكب ارتست", en: "Makeup Artist" },
       desc: { ar: "فيديو سيلفي بالموبايل اتحوّل للقطة حملة بيوتي: إضاءة استوديو ناعمة وخلفية من لون اللبس بالذكاء الاصطناعي، من غير تصوير جديد.", en: "A phone selfie clip turned into a beauty campaign shot: soft studio light and a backdrop in the outfit's colour, made with AI relighting and no reshoot." },
       items: [

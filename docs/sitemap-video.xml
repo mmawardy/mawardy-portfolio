@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://mawardy.space/work/football-training/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://mawardy.space/assets/posters/football-training.jpg</video:thumbnail_loc>
+      <video:title>تمرين كورة على الإيقاع</video:title>
+      <video:description>تمرين كورة على الإيقاع. مونتاج تمرين كورة سريع على الإيقاع: تصحيح ألوان كامل للقطات، وتأثير ليزر مرسوم حوالين اللاعب فريم بفريم، وموسيقى ومؤثرات صوت، ولوجو بحركة ثلاثية الأبعاد في الآخر.</video:description>
+      <video:content_loc>https://raw.githubusercontent.com/mmawardy/mawardy-portfolio/main/assets/video/football-training.mp4</video:content_loc>
+      <video:publication_date>2026-12-29T00:00:00+02:00</video:publication_date>
+    </video:video>
+  </url>
   <url><loc>https://mawardy.space/work/makeup-studio-relight/</loc>
     <video:video>
       <video:thumbnail_loc>https://mawardy.space/assets/posters/makeup-studio-relight.jpg</video:thumbnail_loc>
